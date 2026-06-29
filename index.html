@@ -1,0 +1,2090 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>FranConnect Help Center</title>
+  <link rel="shortcut icon" href="images/favicon.ico" height="50" width="50" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Source+Sans+Pro:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    
+    :root {
+      --fc-navy:    #0093ee;
+      --fc-navy-dk: #134564;
+      --fc-orange:  #FF921E;
+      --fc-orange-dk: #E07300;
+      --fc-teal:    #178087;
+      --fc-text:    #2C2C2C;
+      --fc-muted:   #666666;
+      --fc-border:  #E2E8F0;
+      --fc-gray:    #F8F8F8;
+      --fc-blue-lt: #e8f1fb;
+      --fc-green:   #10b981;
+      --fc-font-body: 'Source Sans Pro', sans-serif;
+      --fc-font-heading: 'Montserrat', sans-serif;
+    }
+    *{box-sizing:border-box;margin:0;padding:0;}
+    body{font-family:var(--fc-font-body);color:var(--fc-text);background:#fff;}
+    h1,h2,h3,h4,h5,h6,
+    .section-title,.qa-title,.kb-divider-label,
+    .cat-card .cat-name,.fc-logo-text,.footer-logo{
+      font-family:var(--fc-font-heading);
+    }
+    
+    /* ══ TOP NAV ══ */
+    .topnav{
+      background:#fff;
+      border-bottom:1px solid var(--fc-border);
+      padding:0 40px;
+      height:70px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      position:sticky;top:0;z-index:100;
+      box-shadow:0 1px 4px rgba(0,0,0,0.08);
+    }
+    .nav-left{display:flex;align-items:center;gap:0;}
+    /* FC Logo SVG */
+    .fc-logo{display:flex;align-items:center;gap:10px;text-decoration:none;}
+    .fc-logo-text{font-size:18px;font-weight:700;color:var(--fc-navy-dk);letter-spacing:-0.3px;}
+    .fc-logo-text span{color:var(--fc-orange);}
+    .nav-divider{width:1px;height:28px;background:#d1d5db;margin:0 20px;}
+    .nav-center-label{font-size:18px;font-weight:400;color:#444;letter-spacing:-0.2px;}
+    .nav-right{display:flex;align-items:center;gap:28px;}
+    .nav-link{font-size:14px;font-weight:500;color:var(--fc-navy);text-decoration:none;}
+    .nav-link:hover{color:var(--fc-teal);}
+    .nav-signin{
+      background-color: #fff;
+      font-family: Montserrat, sans-serif;
+      color: var(--fc-navy);
+      line-height: 27px !important;
+      font-weight: 600 !important;
+      padding: 7px 23px !important;
+      height: 44px !important;
+      font-size: 14px;
+      border: 1px solid #ccc;
+      text-align: center;
+      text-transform: uppercase;
+      border-radius: 4px;
+      text-decoration:none;
+      transition:all 0.2s;
+    }
+    .nav-signin:hover{background:var(--fc-navy);color:#fff;}
+    
+    /* ══ HERO ══ */
+    .hero{
+      /* background:linear-gradient(160deg, #0d2d52 0%, var(--fc-navy) 45%, #1a4a7a 100%); */
+      padding:64px 40px 72px;
+      text-align:center;
+      position:relative;
+      overflow:hidden;
+      min-height: 500px;
+    }
+    /* subtle geometric bg shapes */
+    .hero::before,
+    .hero::after{
+      content:'';
+      position:absolute;
+      top:0; 
+      right:0; 
+      bottom: 0; 
+      left: 0;
+    }
+    .hero::before{
+      inset: 0;
+      background-image: url('images/hero-image.png');
+      background-repeat: no-repeat;
+      background-size: cover;
+      background-position: center;
+      /* filter: saturate(0.4) brightness(2); */
+    }
+    /* .hero::after{
+      inset: 0;
+      background: radial-gradient(circle,rgba(230, 244, 252, 1) 0%, rgba(230, 244, 252, .3) 275%);
+    } */
+    
+    
+    
+    
+    .hero h1{color:var(--fc-text);font-size:34px;font-weight:700;margin-bottom:8px;position:relative;z-index:1;}
+    .hero p{
+      color: var(--fc-text);
+      font-size: 14px;
+      margin-bottom: 32px;
+      position: relative;
+      z-index: 1;
+    }
+    .search-row{max-width:700px;margin:0 auto;display:flex;gap:0;position:relative;z-index:1;box-shadow:0 4px 24px rgba(0,0,0,0.2); border-radius: 6px; overflow: hidden;}
+    .search-row input{
+      background: #fff url('images/search-icon.png') no-repeat 16px center;
+      flex:1;padding:20px 20px 20px 48px;
+      font-size:15px;font-family:inherit;
+      border:none;border-radius:4px 0 0 4px;outline:none;
+    }
+    .search-row input::placeholder{color:#aaa;}
+    .search-row button{
+      padding:0 24px;
+      background:var(--fc-navy);color:#fff;
+      border:none;border-radius:0 4px 4px 0;
+      font-size:15px;font-weight:600;font-family:inherit;
+      cursor:pointer;white-space:nowrap;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+    }
+    .search-row button:hover{background:var(--fc-navy-dk);}
+    .search-tags{margin-top:24px;display:flex;
+      /* gap:16px; */
+      justify-content:center;flex-wrap:wrap;position:relative;z-index:1;}
+    .search-tags main{
+      padding-top: 0;
+      padding-bottom: 0;
+    }
+    .search-tags span{
+      background: #fff url('images/tag-icon.png') no-repeat 8px center;
+      color: var(--fc-muted);
+      font-size: 14px;
+      font-weight: 500;
+      padding: 8px 16px 8px 34px;
+      margin-right: 8px;
+      margin-bottom: 8px;
+      border: 1px solid #d9e7f5;
+      cursor: pointer;
+      display: inline-block;
+      transition: background 0.2s;
+      box-shadow: 4px 4px 6px -2px rgba(0, 0, 0, .15);
+      border-radius: 4px;
+    }
+    .search-tags span:hover{background-color: var(--fc-gray);}
+    
+    /* ══ QUICK-ACCESS STRIP (What's New + Developer Docs) ══ */
+    .qa-strip{
+      /* background:#f5f7fa;
+      border-bottom:1px solid var(--fc-border); */
+      padding:28px 40px 0;
+      position:relative;
+      margin-top: -154px;
+    }
+    .qa-grid{
+      display:grid;grid-template-columns:1fr 1fr 1fr;gap:20px;
+      max-width:1160px;margin:0 auto;
+    }
+    .qa-card{
+      position:relative;
+      border-radius:8px;
+      padding:28px 32px;
+      /* display:flex;align-items:center;gap:24px; */
+      cursor:pointer;
+      overflow:hidden;
+      transition:transform 0.2s,box-shadow 0.2s;
+      border: 1px solid #e8edf3;
+    }
+    .qa-card:hover{transform:translateY(-3px);box-shadow:0 16px 40px rgba(0,0,0,0.35);}
+    
+    .qa-card .qa-card-header {
+      display: flex;
+      gap: 24px;
+      margin-bottom: 24px;
+      align-items: center;
+    }
+    
+    /* What's New — white with orange accent */
+    .qa-card.whats-new{
+      background:#fff;
+      box-shadow:0 8px 24px rgba(0,0,0,0.08);
+    }
+    .qa-card.whats-new .qa-label{background:#fff3e8;color:#E07300;}
+    /* .qa-card.whats-new .qa-title{color:var(--fc-navy-dk);} */
+    /* .qa-card.whats-new .qa-desc{color:var(--fc-muted);} */
+    .qa-card.whats-new .qa-cta{color:var(--fc-orange-dk);}
+    .qa-card.whats-new:hover{box-shadow:0 12px 32px rgba(255,146,30,0.15);}
+    
+    /* Developer Docs — white with teal accent */
+    .qa-card.dev-docs{
+      background:#fff;
+      box-shadow:0 8px 24px rgba(0,0,0,0.08);
+    }
+    .qa-card.dev-docs .qa-label{background:#e6f7f8;color:#0e6b72;}
+    /* .qa-card.dev-docs .qa-title{color:var(--fc-navy-dk);} */
+    /* .qa-card.dev-docs .qa-desc{color:var(--fc-muted);} */
+    .qa-card.dev-docs .qa-cta{color:var(--fc-teal);}
+    .qa-card.dev-docs:hover{box-shadow:0 12px 32px rgba(23,128,135,0.15);}
+    
+    /* eLearning Center — purple accent */
+    .qa-card.learning-hub{
+      background:#fff;
+      box-shadow:0 8px 24px rgba(0,0,0,0.08);
+    }
+    .qa-card.learning-hub .qa-label{background:#f3effe;color:#5a3e8a;}
+    /* .qa-card.learning-hub .qa-title{color:var(--fc-text);} */
+    /* .qa-card.learning-hub .qa-desc{color:var(--fc-muted);} */
+    .qa-card.learning-hub .qa-cta{color:#5a3e8a;}
+    .qa-card.learning-hub:hover{box-shadow:0 12px 32px rgba(90,62,138,0.15);}
+    
+    .qa-icon{
+      font-size:42px;flex-shrink:0;
+      position:relative;z-index:1;
+      border-radius:100%;
+      width:68px;
+      height:68px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      line-height:1;
+    }
+    .qa-icon img,.qa-icon svg{width:34px;height:34px;display:block;}
+    .qa-body{position:relative;z-index:1;}
+    .qa-label{
+      display:inline-block;
+      font-size:10px;font-weight:700;
+      letter-spacing:1.2px;text-transform:uppercase;
+      padding:3px 10px;border-radius:3px;
+      margin-bottom:8px;
+    }
+    .qa-title{font-size:20px;font-weight:800;line-height:1.2;margin-bottom:6px; color: var(--fc-text);}
+    .qa-desc{font-size:14px;line-height:1.5; color:var(--fc-muted); min-height: 84px;}
+    .qa-cta{
+      display:inline-flex;align-items:center;gap:6px;
+      margin-top:12px;font-size:14px;font-weight:700;
+      text-decoration:none;
+      padding-bottom:1px;transition:opacity 0.2s;
+    }
+    .qa-cta:hover{opacity:0.75;}
+    .fc-arrow-icon{
+      width:16px;height:16px;
+      flex-shrink:0;
+      fill:currentColor;
+    }
+    
+    /* divider between strip and knowledge base */
+    .kb-divider{
+      display:flex;align-items:center;gap:16px;
+      margin:40px 0 24px;
+    }
+    .kb-divider-line{flex:1;height:1px;background:var(--fc-border);}
+    .kb-divider-label{
+      font-size:24px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;
+      color:var(--fc-text);white-space:nowrap;
+    }
+    
+    /* ══ MAIN ══ */
+    /* main{max-width:1300px;margin:0 auto;padding:48px 24px 80px;} */
+    main{max-width:1300px;margin:0 auto;padding:24px;}
+    
+    /* ══ VIEWS (page switching) ══ */
+    .view{display:none;}
+    .view.active{display:block;}
+    
+    .section-title{
+      font-size:26px;font-weight:700;color:var(--fc-navy-dk);
+      text-align:center;margin-bottom:8px;
+    }
+    .section-sub{
+      font-size:16px;color:var(--fc-muted);text-align:center;margin-bottom:36px;font-weight:400;
+    }
+    
+    /* ══ CATEGORY GRID ══ */
+    .cat-grid{
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:32px;
+      margin-bottom:56px;
+      margin-top: 48px;
+    }
+    @media(max-width:1100px){.cat-grid{grid-template-columns:repeat(2,1fr);}}
+    @media(max-width:640px){.cat-grid{grid-template-columns:1fr;}}
+    
+    .cat-card{
+      background:#fff;
+      border:1px solid #e8edf3;
+      border-radius:4px;
+      padding:0;
+      cursor:pointer;
+      transition:box-shadow 0.2s,transform 0.2s,border-color 0.2s;
+      overflow:hidden;
+      text-decoration:none;
+      color:var(--fc-text);
+      display:flex;
+      flex-direction:column;
+      position:relative;
+      box-shadow:0 1px 4px rgba(15,23,42,0.06);
+    }
+    .cat-card:hover{
+      border-color:#d5dee8;
+      box-shadow:0 8px 24px rgba(15,23,42,0.1);
+      transform:translateY(-2px);
+    }
+    .cat-card-head{
+      display:flex;
+      align-items:center;
+      gap:14px;
+      padding:18px 24px 0;
+    }
+    .cat-card .cat-icon-wrap{
+      width:48px;height:48px;
+      border-radius:8px;
+      flex-shrink:0;
+      display:flex;align-items:center;justify-content:center;
+      font-size:22px;
+    }
+    .cat-head-meta{flex:1;min-width:0;}
+    .cat-card .cat-name{
+      font-size:16px;
+      font-weight:700;
+      color:var(--fc-text);
+      line-height:1.25;
+      margin:0;
+    }
+    .cat-card .cat-desc{
+      font-size:14px;
+      color:var(--fc-muted);
+      line-height:1.45;
+      font-weight:400;
+    }
+    .cat-card-divider{
+      height:1px;
+      background:var(--fc-border);
+      margin:0 24px;
+    }
+    .cat-card-list{
+      padding:32px 24px 8px;
+      display:flex;
+      flex-direction:column;
+      gap:12px;
+      flex:1;
+    }
+    .cat-card-list .cat-sub-text{
+      font-size:16px;
+      color:#4a5568;
+      line-height:1.4;
+      display:flex;
+      align-items:flex-start;
+      gap:8px;
+    }
+    .cat-card-list .cat-sub-text::before{
+      content:'';
+      background: url('images/article-icon.svg') no-repeat center center;
+      background-size: 20px 20px;
+      /* color:var(--fc-navy); */
+      flex-shrink:0;
+      width: 20px;
+      height: 20px;
+    }
+    .cat-card-foot{
+      display:flex;
+      padding:16px 26px 24px;
+      font-size:14px;
+      font-weight:700;
+      letter-spacing:0.6px;
+      color:var(--fc-navy);
+    }
+    .cat-card .cat-count{
+      display:inline-flex;
+      align-items:center;
+      gap:6px;
+    }
+    .cat-card .cat-new-badge{
+      position:absolute;top:10px;right:10px;
+      background:#c62828;color:#fff;
+      font-size:9px;font-weight:700;
+      padding:2px 6px;border-radius:3px;
+      letter-spacing:0.5px;
+      z-index:1;
+    }
+    
+    /* ══ FEATURED VIDEO STRIP ══ */
+    .featured-strip{
+      background:linear-gradient(135deg,#f0f6ff,#e8f1fb);
+      border:1.5px solid #c8d9ef;
+      border-radius:6px;
+      padding:28px 28px 24px;
+      margin-bottom:48px;
+    }
+    .featured-strip-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;}
+    .featured-strip-head h2{font-size:17px;font-weight:700;color:var(--fc-navy-dk);}
+    .featured-strip-head a{font-size:13px;color:var(--fc-navy);font-weight:600;text-decoration:none;}
+    .featured-strip-head a:hover{color:var(--fc-teal);}
+    .video-row{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;}
+    .video-card{
+      background:#fff;border:1.5px solid var(--fc-border);
+      border-radius:6px;overflow:hidden;cursor:pointer;
+      transition:all 0.2s;
+    }
+    .video-card:hover{border-color:var(--fc-navy);box-shadow:0 4px 16px rgba(0,65,145,0.1);}
+    .video-thumb-area{
+      height:100px;
+      display:flex;align-items:center;justify-content:center;
+      position:relative;font-size:0;
+    }
+    .play-circle{
+      width:38px;height:38px;
+      background:rgba(255,146,30,0.9);
+      border-radius:50%;display:flex;align-items:center;justify-content:center;
+      color:#fff;font-size:14px;
+      box-shadow:0 2px 8px rgba(0,0,0,0.3);
+    }
+    .video-card-body{padding:12px 14px;}
+    .video-card-body h4{font-size:12px;font-weight:600;color:var(--fc-navy-dk);margin-bottom:4px;line-height:1.4;}
+    .video-card-body span{font-size:11px;color:var(--fc-muted);}
+    
+    /* ══ SUBMIT IDEAS ══ */
+    .ideas-bar{
+      background:linear-gradient(135deg,#fff8f2,#fff3e8);
+      border:1.5px solid #ffd9b0;border-radius:6px;
+      padding:24px 28px;
+      display:flex;align-items:center;justify-content:space-between;
+      gap:24px;flex-wrap:wrap;
+      margin-bottom:48px;
+    }
+    .ideas-bar-left h3{font-size:16px;font-weight:700;color:var(--fc-orange-dk);margin-bottom:4px;}
+    .ideas-bar-left p{font-size:13px;color:var(--fc-muted);font-weight:400;}
+    .idea-inline{display:flex;gap:8px;flex:1;min-width:280px;}
+    .idea-inline input{
+      flex:1;padding:10px 14px;
+      border:1.5px solid #ffd9b0;border-radius:3px;
+      font-size:13px;font-family:inherit;outline:none;background:#fff;
+    }
+    .idea-inline input:focus{border-color:var(--fc-orange);}
+    .idea-inline button{
+      padding:10px 20px;background:var(--fc-orange);color:#fff;
+      border:none;border-radius:3px;font-size:13px;font-weight:600;
+      cursor:pointer;font-family:inherit;white-space:nowrap;
+    }
+    .idea-inline button:hover{background:var(--fc-orange-dk);}
+    
+    /* ══ CONTACT ROW ══ */
+    .contact-row{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:16px;}
+    .contact-card{
+      background:#fff;border:1.5px solid var(--fc-border);
+      border-radius:6px;padding:22px;text-align:center;
+      cursor:pointer;transition:all 0.2s;
+    }
+    .contact-card:hover{border-color:var(--fc-orange);box-shadow:0 2px 12px rgba(255,146,30,0.1);}
+    .contact-card .cc-icon{font-size:28px;margin-bottom:10px;}
+    .contact-card h4{font-size:13px;font-weight:600;margin-bottom:4px;color:var(--fc-navy-dk);}
+    .contact-card p{font-size:12px;color:var(--fc-muted);font-weight:400;}
+    
+    /* ══ SEARCH RESULTS ══ */
+    #search-results{
+      display:none;background:#fff;border:1.5px solid var(--fc-border);
+      border-radius:6px;margin-bottom:40px;overflow:hidden;
+      box-shadow:0 4px 20px rgba(0,0,0,0.06);
+    }
+    .sr-header{padding:14px 20px;background:var(--fc-blue-lt);font-size:13px;font-weight:600;color:var(--fc-navy);display:flex;justify-content:space-between;}
+    .sr-item{padding:13px 20px;border-bottom:1px solid var(--fc-border);cursor:pointer;transition:background 0.15s;}
+    .sr-item:last-child{border-bottom:none;}
+    .sr-item:hover{background:var(--fc-gray);}
+    .sr-item .sr-title{font-size:13px;font-weight:600;margin-bottom:3px;color:var(--fc-navy-dk);}
+    .sr-item .sr-cat{font-size:11px;color:var(--fc-muted);}
+    
+    /* ══ BREADCRUMB ══ */
+    .breadcrumb-bar{
+      display:none;background:var(--fc-gray);
+      border-bottom:1px solid var(--fc-border);
+      padding:16px 40px;font-size:14px;
+      align-items:center;gap:6px;flex-wrap:wrap;
+    }
+    .breadcrumb-bar.visible{display:flex;}
+    .bc-item{color:var(--fc-navy);cursor:pointer;text-decoration:none;}
+    .bc-item:hover{color:var(--fc-teal);text-decoration:underline;}
+    .bc-sep{color:#bbb;}
+    .bc-current{color:var(--fc-muted);font-weight:500;}
+    
+    /* ══ DRILL-DOWN VIEWS (shared from v1) ══ */
+    .view-header{
+      background:url('images/inner-hero-image.png') no-repeat;
+      padding:24px;
+      background-size:cover;
+      /* min-height:200px; */
+      background-position:left -300px;
+      display: flex;
+      align-items: center;
+    }
+    .view-header main{
+      padding-top: 0;
+      padding-bottom: 0;
+      flex: 2;
+    }
+    .view-header .module-label{font-size:16px;letter-spacing:1.2px;margin-bottom:8px;font-weight:600;}
+    .view-header h1{font-size:28px;font-weight:700;margin-bottom:8px; margin-top: 8px; color:var(--fc-text);}
+    .view-header p{font-size:16px;}
+    .view-header-meta{display:flex;gap:32px;margin-top:24px;font-size:14px;}
+    .view-header-meta .meta-guides,
+    .view-header-meta .meta-videos,
+    .view-header-meta .meta-editions,
+    .view-header-meta .meta-rating,
+    .view-header-meta .meta-updated{
+      display:inline-flex;
+      align-items:center;
+      padding-left:26px;
+      background-repeat:no-repeat;
+      background-position:left center;
+      background-size:20px 20px;
+    }
+    
+    .view-header-meta .meta-guides {
+      background-image: url('images/article-icon.png');
+    }
+    .view-header-meta .meta-videos {
+      background-image: url('images/videos-icon.svg');
+    }
+    .view-header-meta .meta-editions {
+      background-image: url('images/editions-icon.svg');
+    }
+    
+    .admin-article-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:16px;margin-top:32px;}
+    .admin-article-item{
+      background:#fff;border:1.5px solid var(--fc-border);border-radius:6px;
+      padding:20px 22px;cursor:pointer;transition:all 0.2s;display:flex;gap:16px;align-items:flex-start;
+    }
+    .admin-article-item:hover{border-color:var(--fc-navy);box-shadow:0 4px 16px rgba(0,65,145,0.1);transform:translateY(-1px);}
+    .aai-icon{width:44px;height:44px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0;}
+    .aai-body{flex:1;}
+    .aai-title{font-size:14px;font-weight:600;margin-bottom:5px;color:#36454F;}
+    .aai-desc{font-size:12px;color:var(--fc-muted);line-height:1.6;margin-bottom:8px;font-weight:400;}
+    .aai-meta{display:flex;gap:10px;align-items:center;font-size:11px;color:var(--fc-muted);}
+    .aai-arrow{color:var(--fc-navy);font-size:18px;align-self:center;opacity:0.5;}
+    
+    /* ── Get Started inline list ── */
+    .gs-list{margin:0 auto;}
+    .gs-row{display:flex;align-items:center;gap:24px;padding:16px;border:1px solid var(--fc-border);cursor:pointer;transition:background 0.15s; margin-bottom: 24px; border-radius: 8px;}
+    .gs-row:hover{background:#f5f8ff;}
+    .gs-icon{
+      background: #edf3fe;
+      width: 68px;
+      height: 68px;
+      border-radius: 8px;
+      font-size: 32px;
+      text-align: center;
+      line-height: 68px;
+    }
+    .gs-body{flex:1;}
+    .gs-title{font-size:18px;font-weight:600;color:var(--fc-navy);margin-bottom:3px;}
+    .gs-desc{font-size:15px;color:var(--fc-muted);line-height:1.5;}
+    .gs-row:hover .gs-title{color:var(--fc-orange);}
+    .gs-arrow{
+      display:flex;align-items:center;
+      color:#ccc;flex-shrink:0;transition:transform 0.15s;
+    }
+    .gs-arrow .fc-arrow-icon{width:32px;height:32px; fill: var(--fc-navy);}
+    .gs-row:hover .gs-arrow{color:var(--fc-orange);transform:translateX(3px);}
+    .uc-header{
+      display:flex;
+      align-items:center;
+      gap:24px;
+      margin-bottom:24px;
+    }
+    .uc-header-icon{
+      width:77px;height:77px;
+      border-radius:50%;
+      background:#f0f4ff;
+      display:flex;align-items:center;justify-content:center;
+      flex-shrink:0;
+      color:#5c7cfa;
+    }
+    .uc-header-icon svg{width:40px;height:40px;}
+    .uc-header-text{min-width:0;}
+    .uc-header h2{
+      font-size:22px;
+      font-weight:700;
+      margin:0 0 4px;
+      color:var(--fc-text);
+      line-height:1.3;
+    }
+    .uc-header p{
+      font-size:14px;
+      color:#6b7280;
+      font-weight:400;
+      margin:0;
+      line-height:1.5;
+    }
+    .uc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px;}
+    .uc-card{
+      background:#fff;border:1.5px solid var(--fc-border);border-radius:6px;
+      padding:22px;cursor:pointer;transition:all 0.2s;position:relative;overflow:hidden;
+    }
+    .uc-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--fc-orange);opacity:0;transition:opacity 0.2s;}
+    .uc-card:hover{border-color:var(--fc-navy);box-shadow:0 4px 20px rgba(0,65,145,0.12);transform:translateY(-2px);}
+    .uc-card:hover::before{opacity:1;}
+    .uc-icon{font-size:26px;margin-bottom:10px;}
+    .uc-title{font-size:14px;font-weight:600;margin-bottom:6px;color:#36454F;}
+    .uc-desc{font-size:12px;color:var(--fc-muted);line-height:1.6;margin-bottom:12px;font-weight:400;}
+    .uc-footer{display:flex;justify-content:space-between;align-items:center;}
+    .uc-tags{display:flex;gap:6px;flex-wrap:wrap;}
+    .uc-tag{background:var(--fc-blue-lt);color:var(--fc-navy);font-size:10px;padding:2px 8px;border-radius:3px;font-weight:600;}
+    .uc-arrow{color:var(--fc-orange);font-size:16px;font-weight:700;}
+    
+    /* Full article */
+    .article-layout{display:flex;flex-direction:column;gap:48px;}
+    .article-hero-band + main{padding-top:48px;}
+    .article-hero-band{
+      width:100%;
+      background:
+        linear-gradient(180deg, rgba(255,255,255,0.92) 0%, rgba(245,249,255,0.88) 100%),
+        url('images/inner-hero-image.png') no-repeat center center;
+      background-size: cover;
+      border-top:1px solid var(--fc-border);
+      border-bottom:1px solid var(--fc-border);
+      padding:24px 0;
+    }
+    .article-hero-band > main{
+      max-width:1300px;
+      margin:0 auto;
+      padding:0 24px;
+    }
+    .article-hero{
+      display:grid;
+      grid-template-columns:1fr minmax(280px,42%);
+      gap:40px 48px;
+      align-items:start;
+    }
+    .article-body{
+      display:grid;
+      grid-template-columns:1fr 345px;
+      gap:56px;
+      align-items:start;
+    }
+    @media(max-width:900px){
+      .article-hero{grid-template-columns:1fr;}
+      .article-body{grid-template-columns:1fr;}
+    }
+    .article-main{min-width:0;}
+    .art-header{margin-bottom:0;}
+    .art-header-badges{display:flex;gap:16px;margin-bottom:12px;flex-wrap:wrap;}
+    .art-header h1{font-size:26px;font-weight:700;line-height:1.35;margin-bottom:8px;color:var(--fc-text); margin-top: 16px;}
+    .art-overview{
+      font-size:16px;
+      color:var(--fc-text);
+      line-height:1.7;
+      margin-bottom:16px;
+    }
+    .art-header-meta{display:flex;gap:16px;font-size:14px;color:var(--fc-muted);flex-wrap:wrap;align-items:center;font-weight:400;}
+    .art-header-meta .sep{color:var(--fc-border);}
+    .art-header-meta .meta-read,
+    .art-header-meta .meta-videos,
+    .art-header-meta .meta-helpful{
+      display:inline-flex;
+      align-items:center;
+      padding: 2px 0 2px 28px;
+      background-repeat:no-repeat;
+      background-position:left center;
+      background-size:20px 20px;
+    }
+    .art-header-meta .meta-read {
+      background-image: url('images/timer-icon.svg');
+    }
+    .art-header-meta .meta-videos {
+      background-image: url('images/vedio-tv-icon.svg');
+      
+    }
+    .art-header-meta .meta-helpful {
+      background-image: url('images/thumb-up-icon.svg');
+    
+    }
+    .badge{display:inline-flex;align-items:center;gap:4px;font-size:14px;padding:5px 10px;border-radius:4px;font-weight:600;}
+    .badge-video{background:#fff3e0;color:#b45309;}
+    .badge-new{background:#e6f4ea;color:#1a6632;}
+    .badge-popular{background:#ede9fe;color:#5b21b6;}
+    .video-block-anchor{
+      position:relative;
+      margin-bottom:0;
+    }
+    .video-block{
+      background:#0a0a1a;
+      border-radius:6px;
+      overflow:hidden;
+      box-shadow:0 8px 32px rgba(0,0,0,0.18);
+      transition:box-shadow 0.25s, border-radius 0.25s;
+    }
+    .video-block.is-floating{
+      position:fixed;
+      bottom:24px;
+      right:24px;
+      width:min(360px,calc(100vw - 48px));
+      z-index:300;
+      margin-bottom:0;
+      border-radius:8px;
+      box-shadow:0 16px 48px rgba(0,0,0,0.35);
+    }
+    .video-float-close{
+      display:none;
+      position:absolute;
+      top:8px;
+      right:8px;
+      width:28px;
+      height:28px;
+      border:none;
+      border-radius:50%;
+      background:rgba(0,0,0,0.72);
+      color:#fff;
+      font-size:20px;
+      line-height:1;
+      cursor:pointer;
+      z-index:2;
+      align-items:center;
+      justify-content:center;
+      padding:0;
+      transition:background 0.2s;
+    }
+    .video-float-close:hover{background:rgba(0,0,0,0.9);}
+    .video-block.is-floating .video-float-close{display:flex;}
+    .video-embed{
+      position:relative;
+      aspect-ratio:16/9;
+      width:100%;
+      background:#000;
+    }
+    .video-embed iframe{
+      position:absolute;
+      inset:0;
+      width:100%;
+      height:100%;
+      border:0;
+    }
+    .steps-section{margin-bottom:32px; margin-top: 40px;}
+    .steps-section h2{
+      font-size:14px;font-weight:700;margin-bottom:8px;
+      color:#36454F;text-transform:uppercase;letter-spacing:0.8px;
+    }
+    .steps-help{
+      font-size:14px;
+      color:var(--fc-muted);
+      line-height:1.5;
+      margin-bottom:32px;
+      font-weight:400;
+    }
+    .step-item{display:flex;gap:32px; padding-bottom: 32px; position: relative;}
+    .step-item::before{    content: '';
+    position: absolute;
+    left: 15px;
+    top: 9px;
+    width: 1px;
+    height: 100%;
+    background: var(--fc-border);
+    z-index: -1;
+    }
+    .steps-section .step-item:last-child::before {
+      display: none;
+    }
+    .steps-section .step-item:first-child {
+      margin-top: 16px;
+    }
+    .step-num{width:32px;height:32px;border-radius:50%;background:var(--fc-border);color:var(--fc-text);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;flex-shrink:0;margin-top:3px;}
+    .step-body{flex:1;}
+    .step-body h4{font-size:16px;font-weight:600;margin-bottom:8px;color: var(--fc-text);}
+    .step-body p{font-size:15px;color:var(--fc-muted);line-height:1.7;margin-bottom:10px;font-weight:400;}
+    .note-box{
+      border-radius:6px;
+      margin:0 0 24px 0;
+      font-size:14px;
+      line-height:1.6;
+      padding:24px;
+      width:100%;
+    }
+    .note-box.default {background:#f0f3f6; border-left:0px solid transparent;}
+    .note-box.tip{background:#eff6ff;border-left:4px solid var(--fc-navy);}
+    .note-box.warning{background:#fffbeb;border-left:4px solid #f59e0b;}
+    .note-box.important{background:#fef2f2;border-left:4px solid #ef4444;}
+    .note-box.success{background:#f0fdf4;border-left:4px solid var(--fc-green);}
+    .note-box > strong:first-of-type{
+      display:block;
+      font-family:var(--fc-font-heading);
+      font-size:16px;
+      font-weight:700;
+      line-height:1.3;
+      color:var(--fc-text);
+      margin-bottom:8px;
+    }
+    .path-code{background:#1a1c1e;color:#ffffff;font-family:monospace;font-size:12px;padding:16px 20px;border-radius:4px;margin:24px 0 16px; font-size: 14px; line-height: 1.55;}
+    .screenshot-block{border:1.5px solid var(--fc-border);border-radius:6px;overflow:hidden;margin:10px 0 6px;background:var(--fc-gray);}
+    .screenshot-inner{padding:20px;background:#f8fafc;min-height:160px;position:relative;display:flex;align-items:center;justify-content:center;}
+    .fake-ui{width:100%;}
+    .fake-navbar{background:var(--fc-navy-dk);border-radius:4px 4px 0 0;padding:10px 14px;display:flex;gap:10px;align-items:center;}
+    .fake-dot{width:10px;height:10px;border-radius:50%;}
+    .fake-nav-title{color:#fff;font-size:11px;font-weight:600;margin-left:6px;}
+    .fake-content{background:#fff;padding:14px;border-radius:0 0 4px 4px;border:1px solid var(--fc-border);border-top:none;}
+    .fake-row{display:flex;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid #f0f0f0;font-size:12px;}
+    .fake-row:last-child{border-bottom:none;}
+    .fake-checkbox{width:14px;height:14px;border:2px solid var(--fc-border);border-radius:3px;flex-shrink:0;}
+    .fake-checkbox.checked{background:var(--fc-navy);border-color:var(--fc-navy);}
+    .fake-btn-sm{padding:3px 10px;background:var(--fc-navy);color:#fff;border-radius:3px;font-size:10px;border:none;cursor:pointer;}
+    .highlight-callout{position:absolute;background:rgba(255,146,30,0.92);color:#fff;font-size:10px;font-weight:700;padding:3px 8px;border-radius:3px;white-space:nowrap;}
+    .highlight-callout::after{content:'';position:absolute;bottom:-5px;left:50%;transform:translateX(-50%);width:0;height:0;border-left:5px solid transparent;border-right:5px solid transparent;border-top:5px solid rgba(255,146,30,0.92);}
+    .highlight-ring{position:absolute;border:2px solid var(--fc-orange);border-radius:4px;pointer-events:none;}
+    .screenshot-caption{padding:8px 12px;background:#f1f5f9;font-size:11px;color:var(--fc-muted);display:flex;align-items:center;gap:6px;}
+    .article-sidebar{position:sticky;top:80px;}
+    .sidebar-card{
+      background:#fff;
+      border:1px solid #e8edf3;
+      border-radius:4px;
+      box-shadow:0 2px 8px rgba(15,23,42,0.06);
+      padding:20px 20px 4px;
+      margin-bottom:20px;
+    }
+    .sidebar-card-head{
+      font-family:var(--fc-font-heading);
+      font-size:16px;
+      font-weight:700;
+      color:var(--fc-text);
+      margin-bottom:16px;
+    }
+    .toc-nav{
+      position:relative;
+      padding-left:28px;
+    }
+    .toc-nav::before{
+      content:'';
+      position:absolute;
+      left:3px;
+      top:18px;
+      bottom:18px;
+      width:2px;
+      background: var(--fc-border);
+    }
+    .toc-nav .toc-item{
+      position:relative;
+      display:block;
+      font-size:14px;
+      font-weight:500;
+      color:var(--fc-navy);
+      padding:14px 0;
+      border-bottom:1px solid var(--fc-border);
+      cursor:pointer;
+      line-height:1.4;
+      text-decoration:none;
+      transition:color 0.2s;
+    }
+    .toc-nav .toc-item:last-child{border-bottom:none;}
+    .toc-nav .toc-item:hover{color:var(--fc-teal);}
+    .toc-nav .toc-item::before{
+      content:'';
+      position:absolute;
+      left:-28px;
+      top:50%;
+      transform:translateY(-50%);
+      width:8px;height:8px;
+      border-radius:50%;
+      background:#93c5fd;
+      box-shadow:0 0 0 3px #eef4ff;
+      z-index:1;
+    }
+    .toc-nav .toc-item.active{
+      color:var(--fc-navy);
+      font-weight:600;
+    }
+    .toc-nav .toc-item.active::before{
+      width:14px;height:14px;
+      left:-31px;
+      background:var(--fc-navy);
+      box-shadow:0 0 0 4px #eef4ff;
+    }
+    .toc-nav .toc-item.active::after{
+      content:'';
+      position:absolute;
+      left:-26px;
+      top:50%;
+      transform:translateY(-50%);
+      width:4px;height:4px;
+      border-radius:50%;
+      background:#fff;
+      z-index:2;
+    }
+    .related-list{display:flex;flex-direction:column;}
+    .related-item{
+      display:flex;
+      align-items:center;
+      gap:12px;
+      padding:14px 0;
+      border-bottom:1px solid var(--fc-border);
+      cursor:pointer;
+      text-decoration:none;
+      color:var(--fc-navy);
+      transition:color 0.2s;
+    }
+    .related-item:last-child{border-bottom:none;}
+    .related-item:hover{color:var(--fc-teal);}
+    .related-item-icon{
+      width:20px;height:20px;
+      flex-shrink:0;
+      display:flex;align-items:center;justify-content:center;
+    }
+    .related-item-icon img{
+      width:18px;height:18px;display:block;
+      filter:invert(42%) sepia(88%) saturate(1200%) hue-rotate(186deg) brightness(96%) contrast(101%);
+    }
+    .related-item-text{
+      flex:1;
+      font-size:14px;
+      font-weight:500;
+      line-height:1.4;
+      min-width:0;
+    }
+    .related-item .fc-arrow-icon{
+      width:16px;height:16px;
+      flex-shrink:0;
+      fill:#9ca3af;
+    }
+    .helpful-box{padding:16px;}
+    .helpful-box p{font-size:13px;text-align:center;margin-bottom:12px;color:var(--fc-muted);font-weight:400;}
+    .helpful-row{display:flex;gap:8px;}
+    .helpful-row button{flex:1;padding:9px;border-radius:3px;font-size:13px;font-weight:600;cursor:pointer;border:1.5px solid var(--fc-border);background:#fff;transition:all 0.2s;font-family:inherit;}
+    .helpful-row button:hover{border-color:var(--fc-orange);color:var(--fc-orange);}
+    .article-helpful{
+      margin-top:40px;
+    }
+    .helpful-card{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:24px;
+      padding:24px;
+      background:#fff;
+      border:1px solid var(--fc-border);
+      border-radius:4px;
+    }
+    .helpful-card-left{
+      display:flex;
+      align-items:center;
+      gap:24px;
+      min-width:0;
+    }
+    .helpful-card-icon{
+      width:64px;height:64px;
+      border-radius:50%;
+      background:#eef4ff;
+      display:flex;align-items:center;justify-content:center;
+      flex-shrink:0;
+    }
+    .helpful-card-icon img{
+      width:32px;height:32px;display:block;
+      filter:invert(42%) sepia(88%) saturate(1200%) hue-rotate(186deg) brightness(96%) contrast(101%);
+    }
+    .helpful-card-title{
+      font-family:var(--fc-font-heading);
+      font-size:18px;
+      font-weight:700;
+      color:var(--fc-text);
+      line-height:1.3;
+      margin-bottom:4px;
+    }
+    .helpful-card-stat{
+      font-size:14px;
+      color:var(--fc-muted);
+      line-height:1.4;
+    }
+    .helpful-card-actions{
+      gap:12px;
+      flex-shrink:0;
+      text-align: center;
+    }
+    .helpful-btn{
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 20px;
+      border-radius: 4px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      background: #fff;
+      font-family: inherit;
+      transition: border-color 0.2s, background 0.2s;
+      min-width: 103px;
+      justify-content: center;
+      margin: 16px 0 0 16px;
+    }
+    .helpful-btn svg{width:18px;height:18px;flex-shrink:0;}
+    .helpful-btn-yes{
+      border:1.5px solid #22c55e;
+      color:#16a34a;
+      margin-left: 0;
+    }
+    .helpful-btn-yes:hover{background:#f0fdf4;}
+    .helpful-btn-no{
+      border:1.5px solid #ef4444;
+      color:#dc2626;
+    }
+    .helpful-btn-no:hover{background:#fef2f2;}
+    @media(max-width:720px){
+      .helpful-card{flex-direction:column;align-items:stretch;}
+      .helpful-card-actions{width:100%;}
+      .helpful-btn{flex:1;justify-content:center;}
+    }
+    .article-tags{
+      margin-top:40px;
+      display: flex;
+    }
+    .article-tags .article-tags-head {
+      position: relative;
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      color: var(--fc-text);
+      margin: 5px 16px 0 0;
+    }
+    .article-tags .sidebar-card-head{margin-bottom:12px;}
+    .article-tags-box{display:flex;flex-wrap:wrap;gap:16px; flex: 2;}
+    .article-tag{background: #fff;
+    color: var(--fc-muted);
+    font-size: 14px;
+    padding: 10px 18px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: 600;
+    border: 1.5px solid var(--fc-border);}
+    .stars{color:var(--fc-orange);font-size:12px;letter-spacing:1px;}
+    
+    /* ══ MODAL ══ */
+    .modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.65);z-index:1000;align-items:center;justify-content:center;}
+    .modal-overlay.active{display:flex;}
+    .modal-box{background:#fff;border-radius:6px;width:700px;max-width:94vw;overflow:hidden;box-shadow:0 24px 64px rgba(0,0,0,0.28);}
+    .modal-header{background:var(--fc-navy);color:#fff;padding:16px 20px;display:flex;justify-content:space-between;align-items:center;}
+    .modal-header h3{font-size:15px;font-weight:600;}
+    .modal-close{background:none;border:none;color:#fff;font-size:22px;cursor:pointer;}
+    .modal-video{background:#050d1a;aspect-ratio:16/9;display:flex;align-items:center;justify-content:center;color:#fff;gap:12px;}
+    .modal-video .big-play{width:64px;height:64px;background:rgba(255,146,30,0.2);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:28px;border:2px solid rgba(255,146,30,0.5);}
+    .modal-body{padding:20px;}
+    .modal-body h4{font-size:15px;font-weight:600;margin-bottom:8px;color:#36454F;}
+    .modal-body p{font-size:13px;color:var(--fc-muted);line-height:1.7;margin-bottom:12px;font-weight:400;}
+    .modal-tags{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px;}
+    .modal-tag{background:var(--fc-blue-lt);color:var(--fc-navy);font-size:11px;padding:3px 10px;border-radius:3px;font-weight:600;}
+    .modal-footer{display:flex;justify-content:space-between;align-items:center;}
+    .helpful-q{font-size:13px;color:var(--fc-muted);font-weight:500;}
+    .helpful-btns{display:flex;gap:8px;}
+    .helpful-btns button{padding:7px 18px;border-radius:3px;font-size:12px;font-weight:600;cursor:pointer;border:1.5px solid var(--fc-border);background:#fff;font-family:inherit;}
+    .helpful-btns button:hover{border-color:var(--fc-navy);color:var(--fc-navy);}
+    
+    /* ══ TOAST ══ */
+    .toast{position:fixed;bottom:28px;right:28px;background:var(--fc-navy);color:#fff;padding:13px 20px;border-radius:4px;font-size:13px;font-weight:500;box-shadow:0 8px 24px rgba(0,65,145,0.25);transform:translateY(80px);opacity:0;transition:all 0.3s;z-index:999;}
+    .toast.show{transform:translateY(0);opacity:1;}
+    
+    /* ══ FOOTER ══ */
+    footer{background:var(--fc-navy);color:rgba(255,255,255,0.6);text-align:center;padding:28px 24px;font-size:14px;font-weight:400;}
+    footer a{color:rgba(255,255,255,0.75);text-decoration:none;margin:0 10px;font-weight:500;}
+    footer a:hover{color:#fff;}
+    footer .footer-logo{font-size:15px;font-weight:700;color:rgba(255,255,255,0.85);margin-bottom:12px;}
+    footer .footer-logo span{color:var(--fc-orange);}
+    
+  </style>
+</head>
+<body>
+
+<!-- ══ TOP NAV ══ -->
+<nav class="topnav">
+  <div class="nav-left">
+    <a class="fc-logo" href="#" onclick="goHome();return false;">
+      <img src="images/logo.png" alt="FranConnect" style="height:50px;width:auto;"/>
+    </a>
+    <div class="nav-divider"></div>
+    <span class="nav-center-label">Help Center</span>
+  </div>
+  <div class="nav-right">
+    <a class="nav-link" href="#" onclick="showToast('Opening Release Notes…');return false;">Release Notes</a>
+    <a class="nav-link" href="#" onclick="showToast('Opening Webinars…');return false;">Webinars</a>
+    <a class="nav-link" href="#" onclick="showToast('Opening Blog…');return false;">Blog</a>
+    <a class="nav-signin" href="#" onclick="showToast('Redirecting to sign in…');return false;">Sign in</a>
+  </div>
+</nav>
+
+<!-- ══ BREADCRUMB ══ -->
+<div class="breadcrumb-bar" id="breadcrumb">
+  <span class="bc-item" onclick="goHome()">🏠 Help Center</span>
+  <span class="bc-sep" id="bc2-sep" style="display:none">›</span>
+  <span class="bc-item" id="bc2" style="display:none"></span>
+  <span class="bc-sep" id="bc3-sep" style="display:none">›</span>
+  <span class="bc-item" id="bc3" style="display:none"></span>
+  <span class="bc-sep" id="bc4-sep" style="display:none">›</span>
+  <span class="bc-current" id="bc4" style="display:none"></span>
+</div>
+
+
+<!-- ════════════════════════════════
+     VIEW: HOME
+════════════════════════════════ -->
+<div class="view active" id="view-home">
+
+  <!-- HERO -->
+  <div class="hero">
+    <h1>What can we help you with?</h1>
+    <p>Find answers, guides, and resources to get the most out of FranConnect.</p>
+    <div class="search-row">
+      <input type="text" id="search-input" placeholder="Type your question here…"
+        oninput="handleSearch(this.value)"
+        onkeydown="if(event.key==='Enter')doSearch()"/>
+      <button onclick="doSearch()">Search</button>
+    </div>
+    <div class="search-tags">
+      <main>
+      <span onclick="fillSearch('getting started')">Get started</span>
+      <span onclick="fillSearch('Whats New')">What's New</span>
+      <span onclick="fillSearch('Franchise Development')">Franchise Development</span>
+      <span onclick="fillSearch('Franchise Onboarding')">Franchise Onboarding</span>
+      <span onclick="fillSearch('Franchisee Management')">Franchisee Management</span>
+      <span onclick="fillSearch('royalty')">Royalty & Finance</span>
+      <span onclick="fillSearch('user roles')">Field Operations</span>
+      <span onclick="fillSearch('Franchisee Engagement')">Franchisee Engagement</span>
+      <span onclick="fillSearch('Training & Learning')">Training & Learning</span>
+      <span onclick="fillSearch('Analytics & Reporting')">Analytics & Reporting</span>
+      <span onclick="fillSearch('Mobile')">Mobile</span>
+      <span onclick="fillSearch('Admin & Config')">Admin & Config</span>
+      <span onclick="fillSearch('Integrations')">Integrations</span>
+      </main>
+    </div>
+  </div>
+
+  <!-- QUICK-ACCESS: WHAT'S NEW + DEVELOPER DOCS -->
+  <div class="qa-strip">
+    <div class="qa-grid">
+      <div class="qa-card whats-new" onclick="showToast('Opening What\'s New…')">
+        <div class="qa-card-header">
+          <div class="qa-icon" style="background-color: #fdf4eb;">📋</div>
+          <div>
+            <div class="qa-title">What's New</div>
+            <div class="qa-label">Latest Updates</div>
+          </div>
+        </div>
+        <div class="qa-body">
+          <div class="qa-desc">Release notes, roadmap previews, and feature announcements across all FranConnect products</div>
+          <div class="qa-cta">See all releases<svg class="fc-arrow-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.9,12l-4.6-4.6,1.4-1.4,6,6-6,6-1.4-1.4,4.6-4.6Z"/></svg></div>
+        </div>
+      </div>
+      <div class="qa-card dev-docs" onclick="showToast('Opening Developer Docs…')">
+        <div class="qa-card-header">
+          <div class="qa-icon" style="background-color: #eef4fc;">🛠️</div>
+          <div>
+            <div class="qa-title">Developer Docs</div>
+            <div class="qa-label">For Developers</div>
+          </div>
+        </div>
+        <div class="qa-body">
+          <div class="qa-desc">API references, SDK guides, webhook setup, and integration documentation for technical teams</div>
+          <div class="qa-cta">Explore the API<svg class="fc-arrow-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.9,12l-4.6-4.6,1.4-1.4,6,6-6,6-1.4-1.4,4.6-4.6Z"/></svg></div>
+        </div>
+      </div>
+      <div class="qa-card learning-hub" onclick="showToast('Opening FC Sky and Mobile System Compatibility…')">
+        <div class="qa-card-header">
+          <div class="qa-icon" style="background-color: #f2eefb;"><img src="images/web-mobile-icon.svg" alt=""></div>
+          <div>
+            <div class="qa-title">System Compatibility</div>
+            <div class="qa-label">System Requirements</div>
+          </div>
+        </div>
+        <div class="qa-body">
+          <div class="qa-desc">This section outlines the system requirements and supported platforms for FranConnect Sky and FranConnect mobile applications, including compatibility details with third-party integrations.</div>
+          <div class="qa-cta">View compatibility<svg class="fc-arrow-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.9,12l-4.6-4.6,1.4-1.4,6,6-6,6-1.4-1.4,4.6-4.6Z"/></svg></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <main>
+    <!-- SEARCH RESULTS -->
+    <div id="search-results">
+      <div class="sr-header">
+        <span id="sr-label">Search results</span>
+        <span style="cursor:pointer;font-weight:400" onclick="clearSearch()">✕ Clear</span>
+      </div>
+      <div id="sr-items"></div>
+    </div>
+
+    <!-- KNOWLEDGE BASE -->
+    <div>
+      <div class="kb-divider">
+        <div class="kb-divider-line"></div>
+        <div class="kb-divider-label">Knowledge Base</div>
+        <div class="kb-divider-line"></div>
+      </div>
+      <div class="section-sub" style="margin-top:-20px;">Browse all 15 categories or search above to find step-by-step guides, videos, and FAQs</div>
+
+      <div class="cat-grid" id="cat-grid">
+        <!-- rendered by JS from hierarchy data -->
+      </div>
+    </div>
+
+  </main>
+</div><!-- /view-home -->
+
+
+<!-- ════════════════════════════════
+     VIEW: ADMIN ARTICLE LIST
+════════════════════════════════ -->
+<div class="view" id="view-admin-list">
+  <div class="view-header">
+    <main>
+      <div class="module-label">⚙️ Module</div>
+      <h1>Admin & Config</h1>
+      <p>User management, roles, branding, SSO, custom fields, integrations, and system configuration</p>
+      <div class="view-header-meta">
+        <span class="meta-guides">9 topics</span>
+        <span class="meta-videos">19 videos</span>
+        <span class="meta-rating">4.8 avg</span>
+        <span class="meta-updated">Updated June 2026</span>
+      </div>
+    </main>
+  </div>
+  <main>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+      <div style="font-size:18px;font-weight:600;color:#36454F;">All Admin & Config Topics</div>
+      <a href="#" style="font-size:13px;color:var(--fc-navy);font-weight:600;text-decoration:none;">Sort by: Most Viewed ▾</a>
+    </div>
+    <p style="font-size:13px;color:var(--fc-muted);margin-bottom:24px;">Click any topic to explore specific use cases and step-by-step guides.</p>
+    <div class="admin-article-grid">
+      <div class="admin-article-item" onclick="goView('usecases')">
+        <div class="aai-icon" style="background:#f5f3ff;">🔐</div>
+        <div class="aai-body">
+          <div class="aai-title">User Roles & Permission Management</div>
+          <div class="aai-desc">Control what each user type can view, edit, and export across the entire FranConnect platform.</div>
+          <div class="aai-meta"><span class="badge badge-video">▶ 4 videos</span><span>12 articles</span></div>
+        </div>
+        <div class="aai-arrow">›</div>
+      </div>
+      <div class="admin-article-item" onclick="showToast('Opening SSO Configuration…')">
+        <div class="aai-icon" style="background:#eff6ff;">🔑</div>
+        <div class="aai-body">
+          <div class="aai-title">SSO & SAML Security (Azure AD)</div>
+          <div class="aai-desc">Set up SAML 2.0 and OAuth SSO for franchisees and corporate users using Okta, Azure AD, or Google.</div>
+          <div class="aai-meta"><span class="badge badge-video">▶ 2 videos</span><span>8 articles</span></div>
+        </div>
+        <div class="aai-arrow">›</div>
+      </div>
+      <div class="admin-article-item" onclick="showToast('Opening Theme & Branding…')">
+        <div class="aai-icon" style="background:#fff7ed;">🏷️</div>
+        <div class="aai-body">
+          <div class="aai-title">Theme, Branding & Multi-Divisional Setup</div>
+          <div class="aai-desc">Configure brand themes, logos, and isolated data across multiple brands in one FranConnect instance.</div>
+          <div class="aai-meta"><span class="badge badge-video">▶ 3 videos</span><span>9 articles</span></div>
+        </div>
+        <div class="aai-arrow">›</div>
+      </div>
+      <div class="admin-article-item" onclick="showToast('Opening Email Configuration…')">
+        <div class="aai-icon" style="background:#fdf2f8;">📧</div>
+        <div class="aai-body">
+          <div class="aai-title">Email Configuration & CC/BCC Defaults</div>
+          <div class="aai-desc">Customize automated email notifications triggered by workflow events, due dates, and status changes.</div>
+          <div class="aai-meta"><span class="badge badge-video">▶ 1 video</span><span>11 articles</span></div>
+        </div>
+        <div class="aai-arrow">›</div>
+      </div>
+      <div class="admin-article-item" onclick="showToast('Opening Custom Fields…')">
+        <div class="aai-icon" style="background:#f0fdf4;">🧩</div>
+        <div class="aai-body">
+          <div class="aai-title">Custom Tabs, Fields & Form Generator</div>
+          <div class="aai-desc">Add custom fields to any object and control their visibility and behavior by role or workflow.</div>
+          <div class="aai-meta"><span class="badge badge-video">▶ 2 videos</span><span>10 articles</span></div>
+        </div>
+        <div class="aai-arrow">›</div>
+      </div>
+      <div class="admin-article-item" onclick="showToast('Opening Agreement Config…')">
+        <div class="aai-icon" style="background:#fef2f2;">📋</div>
+        <div class="aai-body">
+          <div class="aai-title">Agreement, FDD & Item 23 Config</div>
+          <div class="aai-desc">Configure franchise disclosure documents, agreements, and Item 23 settings for regulatory compliance.</div>
+          <div class="aai-meta"><span class="badge badge-new">✦ Updated</span><span>6 articles</span></div>
+        </div>
+        <div class="aai-arrow">›</div>
+      </div>
+      <div class="admin-article-item" onclick="showToast('Opening Franchisee Support…')">
+        <div class="aai-icon" style="background:#ecfdf5;">🎫</div>
+        <div class="aai-body">
+          <div class="aai-title">Franchisee Support Ticketing Module</div>
+          <div class="aai-desc">Set up and manage the internal support ticketing system for franchisee help requests.</div>
+          <div class="aai-meta"><span class="badge badge-new">✦ New</span><span>7 articles</span></div>
+        </div>
+        <div class="aai-arrow">›</div>
+      </div>
+      <div class="admin-article-item" onclick="showToast('Opening Audit Log…')">
+        <div class="aai-icon" style="background:#f0f9ff;">🔍</div>
+        <div class="aai-body">
+          <div class="aai-title">Audit Log & System Preferences</div>
+          <div class="aai-desc">Monitor all user actions, data changes, and login events across your FranConnect org.</div>
+          <div class="aai-meta"><span>6 articles</span></div>
+        </div>
+        <div class="aai-arrow">›</div>
+      </div>
+      <div class="admin-article-item" onclick="showToast('Opening Franchise Location Setup…')">
+        <div class="aai-icon" style="background:#f5f5ff;">🏗️</div>
+        <div class="aai-body">
+          <div class="aai-title">Franchise Location Setup & Lifecycle</div>
+          <div class="aai-desc">Configure location records, lifecycle stages, and transition rules across your franchise network.</div>
+          <div class="aai-meta"><span class="badge badge-video">▶ 2 videos</span><span>8 articles</span></div>
+        </div>
+        <div class="aai-arrow">›</div>
+      </div>
+    </div>
+  </main>
+</div>
+
+
+<!-- ════════════════════════════════
+     VIEW: USE CASES
+════════════════════════════════ -->
+<div class="view" id="view-usecases">
+  <div class="view-header">
+    <main>
+      <div class="module-label">⚙️ Admin & Config › User Roles & Permission Management</div>
+      <h1>User Roles & Permission Management</h1>
+      <p>Choose the specific use case that matches your situation for a tailored, step-by-step guide</p>
+      <div class="view-header-meta">
+        <span class="meta-guides">12 articles</span>
+        <span class="meta-videos">4 videos</span>
+        <span class="meta-editions">All editions</span>
+      </div>
+    </main>
+  </div>
+  <main>
+    <div class="uc-header">
+      <div class="uc-header-icon" aria-hidden="true">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M12 7v13"/>
+          <path d="M14,9.9v-1.7c.55-.23,1.11-.41,1.69-.53s1.18-.18,1.81-.18c.43,0,.86.03,1.28.1s.83.15,1.23.25v1.6c-.4-.15-.8-.26-1.21-.34s-.84-.11-1.29-.11c-.63,0-1.24.08-1.83.24s-1.14.38-1.68.66ZM14,15.4v-1.7c.55-.23,1.11-.41,1.69-.53s1.18-.18,1.81-.18c.43,0,.86.03,1.28.1s.83.15,1.23.25v1.6c-.4-.15-.8-.26-1.21-.34s-.84-.11-1.29-.11c-.63,0-1.24.08-1.83.23s-1.14.38-1.68.68ZM14,12.65v-1.7c.55-.23,1.11-.41,1.69-.53s1.18-.18,1.81-.18c.43,0,.86.03,1.28.1s.83.15,1.23.25v1.6c-.4-.15-.8-.26-1.21-.34s-.84-.11-1.29-.11c-.63,0-1.24.08-1.83.24s-1.14.38-1.68.66ZM6.5,16c.78,0,1.55.09,2.29.26s1.48.44,2.21.79V7.2c-.68-.4-1.41-.7-2.18-.9s-1.54-.3-2.33-.3c-.6,0-1.2.06-1.79.18s-1.16.29-1.71.53v9.9c.58-.2,1.16-.35,1.74-.45s1.16-.15,1.76-.15ZM13,17.05c.73-.35,1.47-.61,2.21-.79s1.5-.26,2.29-.26c.6,0,1.19.05,1.76.15s1.15.25,1.74.45V6.7c-.55-.23-1.12-.41-1.71-.53s-1.19-.18-1.79-.18c-.78,0-1.56.1-2.33.3s-1.49.5-2.18.9v9.85ZM12,20c-.8-.63-1.67-1.13-2.6-1.48s-1.9-.53-2.9-.53c-.7,0-1.39.09-2.06.28s-1.32.44-1.94.78c-.35.18-.69.18-1.01-.03s-.49-.49-.49-.88V6.1c0-.18.05-.36.14-.53s.23-.29.41-.38c.77-.4,1.57-.7,2.4-.9.83-.2,1.68-.3,2.55-.3.97,0,1.91.13,2.84.38s1.81.63,2.66,1.13c.85-.5,1.74-.88,2.66-1.13s1.87-.38,2.84-.38c.87,0,1.72.1,2.55.3s1.63.5,2.4.9c.18.08.32.21.41.38s.14.34.14.53v12.05c0,.38-.16.68-.49.88s-.66.21-1.01.03c-.62-.33-1.26-.59-1.94-.78s-1.36-.28-2.06-.28c-1,0-1.97.18-2.9.53s-1.8.84-2.6,1.48Z"/>
+        </svg>
+      </div>
+      <div class="uc-header-text">
+        <h2>Select Your Use Case</h2>
+        <p>Each guide includes annotated steps, screenshots, and a full video walkthrough.</p>
+      </div>
+    </div>
+    <div class="uc-grid">
+      <div class="uc-card" onclick="goView('article')">
+        <div class="uc-icon">🗺️</div>
+        <div class="uc-title">Restricting Franchisee Portal Access by Territory</div>
+        <div class="uc-desc">Lock down what each franchisee can see so they only view data, leads, and reports scoped to their assigned territory — not other franchisees' data.</div>
+        <div class="uc-footer"><div class="uc-tags"><span class="uc-tag">Territory</span><span class="uc-tag">Permissions</span><span class="uc-tag">Portal</span></div><span class="uc-arrow">→</span></div>
+      </div>
+      <div class="uc-card" onclick="showToast('Opening use case…')">
+        <div class="uc-icon">👁️</div>
+        <div class="uc-title">Creating a Read-Only Auditor Role</div>
+        <div class="uc-desc">Set up a role for external auditors or legal reviewers who need full visibility into records but zero edit or export access — with a complete access trail.</div>
+        <div class="uc-footer"><div class="uc-tags"><span class="uc-tag">Auditor</span><span class="uc-tag">Read-Only</span><span class="uc-tag">Compliance</span></div><span class="uc-arrow">→</span></div>
+      </div>
+      <div class="uc-card" onclick="showToast('Opening use case…')">
+        <div class="uc-icon">🏗️</div>
+        <div class="uc-title">Multi-Brand Admin Without Cross-Contamination</div>
+        <div class="uc-desc">Configure a super-admin who can switch between Brand A and Brand B without either brand's users seeing the other's leads, royalties, or contacts.</div>
+        <div class="uc-footer"><div class="uc-tags"><span class="uc-tag">Multi-Brand</span><span class="uc-tag">Isolation</span><span class="uc-tag">Enterprise</span></div><span class="uc-arrow">→</span></div>
+      </div>
+      <div class="uc-card" onclick="showToast('Opening use case…')">
+        <div class="uc-icon">🛡️</div>
+        <div class="uc-title">Field Ops: View-Only Financials, Full Ops Access</div>
+        <div class="uc-desc">Give field ops managers complete access to location data and tasks while blocking them from seeing royalty amounts, payment history, or franchise fees.</div>
+        <div class="uc-footer"><div class="uc-tags"><span class="uc-tag">Field Ops</span><span class="uc-tag">Finance Restrict</span></div><span class="uc-arrow">→</span></div>
+      </div>
+      <div class="uc-card" onclick="showToast('Opening use case…')">
+        <div class="uc-icon">🔄</div>
+        <div class="uc-title">Cloning & Modifying an Existing Role</div>
+        <div class="uc-desc">Duplicate an existing permission profile as a starting point, then adjust specific object-level and field-level permissions without starting from scratch.</div>
+        <div class="uc-footer"><div class="uc-tags"><span class="uc-tag">Clone</span><span class="uc-tag">Quick Setup</span></div><span class="uc-arrow">→</span></div>
+      </div>
+      <div class="uc-card" onclick="showToast('Opening use case…')">
+        <div class="uc-icon">📊</div>
+        <div class="uc-title">Limiting Report Export by User Tier</div>
+        <div class="uc-desc">Allow franchisees to view dashboards in-browser but block CSV/PDF exports — while corporate users retain full export rights — to control where sensitive data goes.</div>
+        <div class="uc-footer"><div class="uc-tags"><span class="uc-tag">Reports</span><span class="uc-tag">Export Control</span></div><span class="uc-arrow">→</span></div>
+      </div>
+    </div>
+  </main>
+</div>
+
+
+<!-- ════════════════════════════════
+     VIEW: FULL ARTICLE
+════════════════════════════════ -->
+<div class="view" id="view-article">
+  <div class="article-hero-band">
+    <main>
+      <div class="article-hero">
+        <div class="art-header">
+        <!-- <div class="art-header-badges">
+          <span class="badge badge-video">▶ Video · 11 min</span>
+          <span class="badge badge-new">✦ Updated June 2026</span>
+          <span class="badge" style="background:#f0fdf4;color:#166534;">⚙️ Admin & Config</span>
+          <span class="badge" style="background:#f5f3ff;color:#5b21b6;">🏢 Enterprise · Professional</span>
+        </div> -->
+        <h1>Restricting Franchisee Portal Access by Territory</h1>
+        <p class="art-overview">By default, all franchisees share a single portal session scope. This guide walks through creating a territory-scoped permission profile so each franchisee only sees records, leads, and reports tied to their assigned territory.</p>
+        <div class="art-header-meta">
+          <span class="meta-read">11 min read</span><span class="sep">|</span>
+          <span class="meta-videos">Includes video</span><span class="sep">|</span>
+          <span class="meta-helpful">99% found this helpful</span>
+        </div>
+      </div>
+
+      <div class="video-block-anchor" id="video-block-anchor">
+        <div class="video-block" id="article-video-block">
+          <button type="button" class="video-float-close" id="video-float-close" aria-label="Close floating video" onclick="closeFloatingVideo()">×</button>
+          <div class="video-embed">
+            <iframe src="https://fast.wistia.net/embed/iframe/k00jqr0bcz?web_component=true&seo=true" allow="autoplay; fullscreen" frameborder="0" scrolling="no" title="Restricting Franchisee Portal Access by Territory"></iframe>
+          </div>
+        </div>
+      </div>
+    </div>
+    </main>
+  </div>
+
+  <main>
+    <div class="article-body">
+    <div class="article-main">
+
+      <div class="note-box default"><strong>Before you begin</strong>You must have <strong>System Administrator</strong> or <strong>Permission Manager</strong> role. Territory records must already be configured under <span style="font-family:monospace;font-size:12px;background:#fef3c7;padding:1px 5px;border-radius:3px;">Field Operations › Territory Setup</span> before binding them to a permission profile.</div>
+
+      <div class="steps-section">
+        <h2>Step-by-Step Instructions</h2>
+        <p class="steps-help">Follow these steps to restricting franchisee portal access by territory</p>
+        <div class="step-item">
+          <div class="step-num">1</div>
+          <div class="step-body">
+            <h4>Navigate to the Permission Profiles Manager</h4>
+            <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. From the top navigation bar, click the <strong>Admin</strong> menu, then select <strong>User Management → Permission Profiles</strong>.</p>
+            <div class="path-code">Admin › User Management › Permission Profiles</div>
+            <div class="screenshot-block">
+              <div class="screenshot-inner" style="position:relative;min-height:180px;padding:16px;">
+                <div class="fake-ui">
+                  <div class="fake-navbar"><div class="fake-dot" style="background:#ff5f56;"></div><div class="fake-dot" style="background:#ffbd2e;"></div><div class="fake-dot" style="background:#27c93f;"></div><div class="fake-nav-title">FranConnect › Admin › User Management › Permission Profiles</div></div>
+                  <div class="fake-content">
+                    <div style="font-size:13px;font-weight:700;margin-bottom:10px;color:var(--fc-navy);">Permission Profiles</div>
+                    <div class="fake-row"><span style="font-size:11px;color:#555;flex:1;">Franchisee — Standard</span><button class="fake-btn-sm">Edit</button></div>
+                    <div class="fake-row"><span style="font-size:11px;color:#555;flex:1;">Corporate Admin</span><button class="fake-btn-sm">Edit</button></div>
+                    <div class="fake-row" style="background:#eff6ff;border-radius:4px;"><span style="font-size:11px;font-weight:600;color:var(--fc-navy);flex:1;">+ Create New Profile</span><button class="fake-btn-sm" style="background:var(--fc-orange);">+ New</button></div>
+                  </div>
+                </div>
+                <div class="highlight-callout" style="bottom:36px;right:16px;">Click "+ New"</div>
+                <div class="highlight-ring" style="bottom:28px;right:8px;width:60px;height:28px;"></div>
+              </div>
+              <div class="screenshot-caption">📸 <em>Fig 1 — Permission Profiles list. Click "+ New" to create the territory-scoped profile.</em></div>
+            </div>
+            <div class="note-box tip" style="margin-top:10px;font-size:12px;"><strong>Tip:</strong> If you already have a Franchisee — Standard profile, clone it using <strong>Duplicate</strong> to preserve existing settings.</div>
+          </div>
+        </div>
+        <div class="step-item">
+          <div class="step-num">2</div>
+          <div class="step-body">
+            <h4>Create a New Profile: "Franchisee — Territory Restricted"</h4>
+            <p>Consectetur adipiscing elit sed do eiusmod tempor. In the New Profile dialog, enter the name <strong>Franchisee — Territory Restricted</strong> and set Base Role to <em>Franchisee — Standard</em>.</p>
+            <div class="screenshot-block">
+              <div class="screenshot-inner" style="min-height:160px;position:relative;">
+                <div class="fake-ui" style="max-width:380px;">
+                  <div class="fake-navbar"><div class="fake-dot" style="background:#ff5f56;"></div><div class="fake-dot" style="background:#ffbd2e;"></div><div class="fake-dot" style="background:#27c93f;"></div><div class="fake-nav-title">New Permission Profile</div></div>
+                  <div class="fake-content">
+                    <div style="font-size:11px;color:var(--fc-muted);margin-bottom:4px;">Profile Name *</div>
+                    <div style="border:1.5px solid var(--fc-navy);border-radius:3px;padding:6px 10px;font-size:12px;color:#1a1a2e;margin-bottom:10px;background:#eff6ff;">Franchisee — Territory Restricted</div>
+                    <div style="font-size:11px;color:var(--fc-muted);margin-bottom:4px;">Base Role</div>
+                    <div style="border:1.5px solid var(--fc-border);border-radius:3px;padding:6px 10px;font-size:12px;color:#666;margin-bottom:10px;">Franchisee — Standard ▾</div>
+                    <div style="display:flex;gap:8px;justify-content:flex-end;"><button class="fake-btn-sm" style="background:#e5e7eb;color:#555;">Cancel</button><button class="fake-btn-sm">Save & Configure →</button></div>
+                  </div>
+                </div>
+                <div class="highlight-callout" style="top:14px;right:16px;">Profile name field</div>
+              </div>
+              <div class="screenshot-caption">📸 <em>Fig 2 — New Profile dialog.</em></div>
+            </div>
+          </div>
+        </div>
+        <div class="step-item">
+          <div class="step-num">3</div>
+          <div class="step-body">
+            <h4>Enable Territory Scoping Under Data Access</h4>
+            <p>Sed do eiusmod tempor incididunt ut labore. On the profile configuration page, navigate to the <strong>Data Access</strong> tab. Toggle <em>"Restrict records to assigned territory only"</em> to <strong>ON</strong>.</p>
+            <div class="screenshot-block">
+              <div class="screenshot-inner" style="min-height:180px;position:relative;">
+                <div class="fake-ui">
+                  <div class="fake-navbar"><div class="fake-dot" style="background:#ff5f56;"></div><div class="fake-dot" style="background:#ffbd2e;"></div><div class="fake-dot" style="background:#27c93f;"></div><div class="fake-nav-title">Permission Profile › Data Access</div></div>
+                  <div class="fake-content">
+                    <div style="font-size:12px;font-weight:700;margin-bottom:12px;color:#374151;">Territory Scope</div>
+                    <div class="fake-row">
+                      <div style="flex:1;"><div style="font-size:12px;font-weight:600;">Restrict records to assigned territory only</div><div style="font-size:10px;color:var(--fc-muted);margin-top:2px;">Limits leads, contacts, locations, reports to the franchisee's territory</div></div>
+                      <div style="width:36px;height:20px;background:var(--fc-teal);border-radius:10px;display:flex;align-items:center;justify-content:flex-end;padding-right:3px;"><div style="width:14px;height:14px;background:#fff;border-radius:50%;"></div></div>
+                    </div>
+                  </div>
+                </div>
+                <div class="highlight-callout" style="top:52px;right:8px;">Toggle ON</div>
+                <div class="highlight-ring" style="top:52px;right:0px;width:48px;height:32px;"></div>
+              </div>
+              <div class="screenshot-caption">📸 <em>Fig 3 — Data Access tab. The teal toggle restricts all record visibility to the franchisee's territory.</em></div>
+            </div>
+            <div class="note-box important"><strong>Important</strong>Enabling territory scope takes effect on the <em>next login session</em>. Notify affected franchisees before enabling if this is a change from their previous access.</div>
+          </div>
+        </div>
+        <div class="step-item">
+          <div class="step-num">4</div>
+          <div class="step-body">
+            <h4>Configure Module-Level Permissions</h4>
+            <p>Quis nostrud exercitation ullamco laboris. Switch to <strong>Module Permissions</strong> and set the following recommended minimum-access settings for the territory-restricted profile.</p>
+            <div class="screenshot-block">
+              <div class="screenshot-inner" style="min-height:200px;">
+                <div class="fake-ui">
+                  <div class="fake-navbar"><div class="fake-dot" style="background:#ff5f56;"></div><div class="fake-dot" style="background:#ffbd2e;"></div><div class="fake-dot" style="background:#27c93f;"></div><div class="fake-nav-title">Permission Profile › Module Permissions</div></div>
+                  <div class="fake-content">
+                    <div style="display:grid;grid-template-columns:1fr auto auto auto;gap:4px 12px;font-size:11px;margin-bottom:6px;color:var(--fc-muted);font-weight:600;"><span>Module</span><span>View</span><span>Edit</span><span>Export</span></div>
+                    <div style="display:grid;grid-template-columns:1fr auto auto auto;gap:6px 12px;font-size:12px;align-items:center;">
+                      <span>My Leads</span><div class="fake-checkbox checked"></div><div class="fake-checkbox checked"></div><div class="fake-checkbox"></div>
+                      <span>My Location</span><div class="fake-checkbox checked"></div><div class="fake-checkbox checked"></div><div class="fake-checkbox"></div>
+                      <span>Royalty Statements</span><div class="fake-checkbox checked"></div><div class="fake-checkbox"></div><div class="fake-checkbox"></div>
+                      <span>Performance Reports</span><div class="fake-checkbox checked"></div><div class="fake-checkbox"></div><div class="fake-checkbox"></div>
+                      <span style="color:#9ca3af;font-style:italic;">Other Franchisee Data</span><div class="fake-checkbox" style="opacity:0.3;"></div><div class="fake-checkbox" style="opacity:0.3;"></div><div class="fake-checkbox" style="opacity:0.3;"></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="screenshot-caption">📸 <em>Fig 4 — Module permissions matrix.</em></div>
+            </div>
+            <div class="note-box success"><strong>Best Practice</strong>Always leave <strong>Export</strong> unchecked for franchisee-tier roles unless there's a specific business requirement.</div>
+          </div>
+        </div>
+        <div class="step-item">
+          <div class="step-num">5</div>
+          <div class="step-body">
+            <h4>Assign the Profile to Franchisee Users</h4>
+            <p>Duis aute irure dolor in reprehenderit. Go to <strong>User Management → Users</strong>, filter by <em>Role: Franchisee</em>, bulk-select users, then click <strong>Actions → Change Permission Profile → Franchisee — Territory Restricted</strong>.</p>
+            <div class="path-code">Admin › User Management › Users › [Select Users] › Actions › Change Permission Profile</div>
+          </div>
+        </div>
+        <div class="step-item">
+          <div class="step-num">6</div>
+          <div class="step-body">
+            <h4>Verify Access in Sandbox Mode</h4>
+            <p>Sunt in culpa qui officia deserunt. Use <strong>Admin › Impersonate User</strong> to test from the franchisee's perspective. Confirm that only their territory's records are visible across Leads, Locations, and Reports.</p>
+            <div class="note-box success"><strong>Verification checklist</strong><ul style="margin-top:6px;padding-left:16px;font-size:12px;line-height:2;"><li>Franchisee sees only leads within their territory boundary</li><li>Location dashboard shows only their location(s)</li><li>Royalty statements are view-only (no download button)</li><li>Performance reports are scoped — no other franchisees visible</li></ul></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="article-tags">
+        <div class="article-tags-head">Tags</div>
+        <div class="article-tags-box">
+          <span class="article-tag">Territory</span>
+          <span class="article-tag">Permissions</span>
+          <span class="article-tag">Portal</span>
+          <span class="article-tag">Franchisee</span>
+          <span class="article-tag">Admin</span>
+        </div>
+      </div>
+
+      <div class="article-helpful">
+        <div class="helpful-card">
+          <div class="helpful-card-left">
+            <div class="helpful-card-icon" aria-hidden="true">
+              <img src="images/thumb-up-icon.svg" alt="">
+            </div>
+            <div>
+              <div class="helpful-card-title">Was this article helpful?</div>
+              <div class="helpful-card-stat">Your feedback helps us improve out documentation.</div>
+            </div>
+          </div>
+          <div class="helpful-card-actions">
+            <div class="helpful-card-stat">99% of readers found this helpful.</div>
+            <button type="button" class="helpful-btn helpful-btn-yes" onclick="markHelpful(true)">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M1 21h4V9H1v12zM23 10c0-1.1-.9-2-2-2h-6.31l.95-4.57.03-.32c0-.41-.17-.79-.44-1.06L14.17 1 7.59 7.59C7.22 7.95 7 8.45 7 9v10c0 1.1.9 2 2 2h9.78c.83 0 1.54-.5 1.84-1.22l3.02-7.05c.09-.23.14-.47.14-.73v-2z"/></svg>
+              Yes
+            </button>
+            <button type="button" class="helpful-btn helpful-btn-no" onclick="markHelpful(false)">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M15 3H6c-.83 0-1.54.5-1.84 1.22l-3.02 7.05c-.09.23-.14.47-.14.73v2c0 1.1.9 2 2 2h6.31l-.95 4.57-.03.32c0 .41.17.79.44 1.06L9.83 23l6.59-6.59c.36-.36.58-.86.58-1.41V5c0-1.1-.9-2-2-2zm4 0v12h4V3h-4z"/></svg>
+              No
+            </button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="article-sidebar">
+      <div class="sidebar-card">
+        <div class="sidebar-card-head">In This Article</div>
+        <nav class="toc-nav">
+          <a href="#" class="toc-item active">Navigate to Permission Profiles</a>
+          <a href="#" class="toc-item">Create a New Profile</a>
+          <a href="#" class="toc-item">Enable Territory Scoping</a>
+          <a href="#" class="toc-item">Configure Module Permissions</a>
+          <a href="#" class="toc-item">Assign Profile to Users</a>
+          <a href="#" class="toc-item">Verify in Sandbox Mode</a>
+        </nav>
+      </div>
+      <div class="sidebar-card">
+        <div class="sidebar-card-head">Related Articles</div>
+        <div class="related-list">
+          <a class="related-item" href="#" onclick="showToast('Opening related article…');return false;">
+            <span class="related-item-icon"><img src="images/article-icon.svg" alt=""></span>
+            <span class="related-item-text">Creating a Read-Only Auditor Role</span>
+            <svg class="fc-arrow-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.9,12l-4.6-4.6,1.4-1.4,6,6-6,6-1.4-1.4,4.6-4.6Z"/></svg>
+          </a>
+          <a class="related-item" href="#" onclick="showToast('Opening related article…');return false;">
+            <span class="related-item-icon"><img src="images/article-icon.svg" alt=""></span>
+            <span class="related-item-text">Setting Up SSO for Franchisees</span>
+            <svg class="fc-arrow-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.9,12l-4.6-4.6,1.4-1.4,6,6-6,6-1.4-1.4,4.6-4.6Z"/></svg>
+          </a>
+          <a class="related-item" href="#" onclick="showToast('Opening related article…');return false;">
+            <span class="related-item-icon"><img src="images/article-icon.svg" alt=""></span>
+            <span class="related-item-text">Territory Setup & Boundary Configuration</span>
+            <svg class="fc-arrow-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.9,12l-4.6-4.6,1.4-1.4,6,6-6,6-1.4-1.4,4.6-4.6Z"/></svg>
+          </a>
+          <a class="related-item" href="#" onclick="showToast('Opening related article…');return false;">
+            <span class="related-item-icon"><img src="images/article-icon.svg" alt=""></span>
+            <span class="related-item-text">Audit Logs — Tracking Permission Changes</span>
+            <svg class="fc-arrow-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.9,12l-4.6-4.6,1.4-1.4,6,6-6,6-1.4-1.4,4.6-4.6Z"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+    </div>
+  </main>
+</div><!-- /view-article -->
+
+
+<!-- ════════════════════════════
+     VIEW: GET STARTED USE CASES
+════════════════════════════ -->
+<div class="view" id="view-getstarted-list">
+  <div class="view-header">
+    <main>
+      <div class="module-label">🚀 Get Started</div>
+      <h1>New to FranConnect? Start Here</h1>
+      <p>Step-by-step guides for admins and franchisees setting up FranConnect for the first time</p>
+      <div class="view-header-meta">
+        <span class="meta-guides">5 guides</span>
+        <span class="meta-videos">5 videos</span>
+        <span class="meta-editions">All editions</span>
+      </div>
+    </main>
+  </div>
+  <main>
+    <div class="uc-header">
+      <div class="uc-header-icon" aria-hidden="true">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M12 7v13"/>
+          <path d="M14,9.9v-1.7c.55-.23,1.11-.41,1.69-.53s1.18-.18,1.81-.18c.43,0,.86.03,1.28.1s.83.15,1.23.25v1.6c-.4-.15-.8-.26-1.21-.34s-.84-.11-1.29-.11c-.63,0-1.24.08-1.83.24s-1.14.38-1.68.66ZM14,15.4v-1.7c.55-.23,1.11-.41,1.69-.53s1.18-.18,1.81-.18c.43,0,.86.03,1.28.1s.83.15,1.23.25v1.6c-.4-.15-.8-.26-1.21-.34s-.84-.11-1.29-.11c-.63,0-1.24.08-1.83.23s-1.14.38-1.68.68ZM14,12.65v-1.7c.55-.23,1.11-.41,1.69-.53s1.18-.18,1.81-.18c.43,0,.86.03,1.28.1s.83.15,1.23.25v1.6c-.4-.15-.8-.26-1.21-.34s-.84-.11-1.29-.11c-.63,0-1.24.08-1.83.24s-1.14.38-1.68.66ZM6.5,16c.78,0,1.55.09,2.29.26s1.48.44,2.21.79V7.2c-.68-.4-1.41-.7-2.18-.9s-1.54-.3-2.33-.3c-.6,0-1.2.06-1.79.18s-1.16.29-1.71.53v9.9c.58-.2,1.16-.35,1.74-.45s1.16-.15,1.76-.15ZM13,17.05c.73-.35,1.47-.61,2.21-.79s1.5-.26,2.29-.26c.6,0,1.19.05,1.76.15s1.15.25,1.74.45V6.7c-.55-.23-1.12-.41-1.71-.53s-1.19-.18-1.79-.18c-.78,0-1.56.1-2.33.3s-1.49.5-2.18.9v9.85ZM12,20c-.8-.63-1.67-1.13-2.6-1.48s-1.9-.53-2.9-.53c-.7,0-1.39.09-2.06.28s-1.32.44-1.94.78c-.35.18-.69.18-1.01-.03s-.49-.49-.49-.88V6.1c0-.18.05-.36.14-.53s.23-.29.41-.38c.77-.4,1.57-.7,2.4-.9.83-.2,1.68-.3,2.55-.3.97,0,1.91.13,2.84.38s1.81.63,2.66,1.13c.85-.5,1.74-.88,2.66-1.13s1.87-.38,2.84-.38c.87,0,1.72.1,2.55.3s1.63.5,2.4.9c.18.08.32.21.41.38s.14.34.14.53v12.05c0,.38-.16.68-.49.88s-.66.21-1.01.03c-.62-.33-1.26-.59-1.94-.78s-1.36-.28-2.06-.28c-1,0-1.97.18-2.9.53s-1.8.84-2.6,1.48Z"/>
+        </svg>
+      </div>
+      <div class="uc-header-text">
+        <h2>Select Your Use Case</h2>
+        <p>Each guide includes annotated steps, screenshots, and a full video walkthrough.</p>
+      </div>
+    </div>
+    <div class="gs-list">
+
+      <div class="gs-row" onclick="openArticle('restrict-territory')">
+        <span class="gs-icon">🗺️</span>
+        <div class="gs-body">
+          <div class="gs-title">Restricting Franchisee Portal Access by Territory</div>
+          <div class="gs-desc">Lock down what each franchisee can see so they only view leads, locations, and reports scoped to their assigned territory.</div>
+        </div>
+        <span class="gs-arrow"><svg class="fc-arrow-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.9,12l-4.6-4.6,1.4-1.4,6,6-6,6-1.4-1.4,4.6-4.6Z"/></svg></span>
+      </div>
+
+      <div class="gs-row" onclick="openArticle('first-login')">
+        <span class="gs-icon">🔐</span>
+        <div class="gs-body">
+          <div class="gs-title">First Login & Account Setup</div>
+          <div class="gs-desc">Accept your invitation, set a secure password, complete your admin profile, and work through the onboarding checklist.</div>
+        </div>
+        <span class="gs-arrow"><svg class="fc-arrow-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.9,12l-4.6-4.6,1.4-1.4,6,6-6,6-1.4-1.4,4.6-4.6Z"/></svg></span>
+      </div>
+
+      <div class="gs-row" onclick="openArticle('invite-users')">
+        <span class="gs-icon">👥</span>
+        <div class="gs-body">
+          <div class="gs-title">Inviting & Onboarding Franchisee Users</div>
+          <div class="gs-desc">Send individual or bulk invitations, assign permission profiles and locations, and verify each user lands in the right portal.</div>
+        </div>
+        <span class="gs-arrow"><svg class="fc-arrow-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.9,12l-4.6-4.6,1.4-1.4,6,6-6,6-1.4-1.4,4.6-4.6Z"/></svg></span>
+      </div>
+
+      <div class="gs-row" onclick="openArticle('sso-setup')">
+        <span class="gs-icon">🔑</span>
+        <div class="gs-body">
+          <div class="gs-title">Configuring SSO for Your Organization</div>
+          <div class="gs-desc">Set up SAML 2.0 with Okta, Azure AD, or Google Workspace — including attribute mapping, JIT provisioning, and go-live testing.</div>
+        </div>
+        <span class="gs-arrow"><svg class="fc-arrow-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.9,12l-4.6-4.6,1.4-1.4,6,6-6,6-1.4-1.4,4.6-4.6Z"/></svg></span>
+      </div>
+
+      <div class="gs-row" onclick="openArticle('navigate-dashboard')">
+        <span class="gs-icon">📊</span>
+        <div class="gs-body">
+          <div class="gs-title">Navigating the FranConnect Dashboard</div>
+          <div class="gs-desc">Learn the main nav, module switcher, widget customization, saved filters, and keyboard shortcuts.</div>
+        </div>
+        <span class="gs-arrow"><svg class="fc-arrow-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.9,12l-4.6-4.6,1.4-1.4,6,6-6,6-1.4-1.4,4.6-4.6Z"/></svg></span>
+      </div>
+
+    </div>
+  </main>
+</div>
+
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modal" onclick="closeModalIfBg(event)">
+  <div class="modal-box">
+    <div class="modal-header"><h3 id="modal-title"></h3><button class="modal-close" onclick="closeModal()">×</button></div>
+    <div class="modal-video"><div class="big-play">▶</div><span style="font-size:13px;color:#aaa">Click to play</span></div>
+    <div class="modal-body">
+      <h4 id="modal-art-title"></h4>
+      <p id="modal-body-text"></p>
+      <div class="modal-tags" id="modal-tags"></div>
+      <div class="modal-footer">
+        <span class="helpful-q">Was this helpful?</span>
+        <div class="helpful-btns"><button onclick="markHelpful(true)">👍 Yes</button><button onclick="markHelpful(false)">👎 No</button></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<!-- FOOTER -->
+<footer>
+  <!-- <div class="footer-logo">fran<span>connect</span> Help Center</div> -->
+  <div style="margin-bottom:10px;">
+    <a href="#">Privacy Policy</a><a href="#">Terms of Use</a><a href="#">Developer Docs</a>
+    <a href="#">System Status</a><a href="#">Contact Support</a>
+  </div>
+  <div>© 2026 FranConnect, LLC. All rights reserved.</div>
+</footer>
+
+<script>
+// ══ CATEGORY DATA (from hierarchy) ══
+const CATS = [
+  {num:1,icon:'🚀',iconBg:'#ecf3fe',label:'Get Started',desc:'New to FranConnect? Start here.',count:'7 articles',
+    subs:['New to FranConnect? Start here','System requirements & browser setup','Passwords, login & SSO']},
+  {num:2,icon:'📋',iconBg:'#f0edfc',label:"What's New",desc:'Latest releases and product updates.',count:'5 articles',
+    subs:['Monthly release notes (all products)','Upcoming features & roadmap','WMI release notes']},
+  {num:3,icon:'📈',iconBg:'#e9f5ef',label:'Franchise Development',desc:'Leads, sales workflows, and FDD.',count:'7 articles',
+    subs:['Sales module intro','Managing & importing leads','Lead capture forms & web forms']},
+  {num:5,icon:'🏗️',iconBg:'#feefd8',label:'Franchise Onboarding',desc:'Unit opening checklists and tasks.',count:'5 articles',
+    subs:['Opener module intro','Unit opening checklists & tasks','Lifecycle stages & custom profiles']},
+  {num:6,icon:'🗂️',iconBg:'#dcf4fb',label:'Franchisee Management',desc:'Locations, people, and documents.',count:'7 articles',
+    subs:['Info Manager intro','Managing locations & ownership','People, contacts & MUID']},
+  {num:7,icon:'💰',iconBg:'#fee5e9',label:'Royalty & Finance',desc:'Invoices, royalties, and sales reporting.',count:'6 articles',
+    subs:['Royalty Manager intro','Invoice management & master invoices','Sales reporting & P&L statements']},
+  {num:8,icon:'🔍',iconBg:'#e7f1fe',label:'Field Operations',desc:'Visits, playbooks, and compliance.',count:'7 articles',
+    subs:['Visit forms: create & schedule','Playbooks & compliance tracking','RizePoint QMS integration']},
+  {num:9,icon:'🤝',iconBg:'#fef1d0',label:'Franchisee Engagement',desc:'The Hub, FranBuzz, and alerts.',count:'6 articles',
+    subs:['The Hub overview','Hub Library: documents & folders','FranBuzz social forum']},
+  {num:10,icon:'🎓',iconBg:'#efebfc',label:'Training & Learning',desc:'eLearning, events, and awards.',count:'14 articles',
+    subs:['FranConnect eLearning','World Manager integration','Calendar & Events']},
+  {num:11,icon:'📊',iconBg:'#e9f4ee',label:'Analytics & Reporting',desc:'Dashboards, reports, and subscriptions.',count:'11 articles',
+    subs:['Command Center dashboard','Customising Command Center cards','Franchise Sales & FSI dashboards']},
+  {num:12,icon:'🤖',iconBg:'#f0ecfa',label:'Frannie AI',desc:'AI bots, coaching, and best practices.',count:'5 articles',
+    subs:['Frannie AI overview & packages','Sales Coach bot setup','Franchisee Support bot']},
+  {num:13,icon:'📱',iconBg:'#e2eefe',label:'Mobile',desc:'Mobile app features and setup.',count:'8 articles',
+    subs:['FranConnect Mobile App overview','Hub 2.0 on mobile','Leads & SMS on mobile']},
+  {num:14,icon:'⚙️',iconBg:'#f1eefb',label:'Admin & Config',desc:'Users, branding, SSO, and system settings.',count:'9 topics',
+    subs:['User management & roles','Theme, branding & multi-divisional','SSO & SAML security (Azure AD)']},
+  {num:15,icon:'🔌',iconBg:'#edf0f8',label:'Integrations',desc:'Third-party apps and connectors.',count:'8 articles',
+    subs:['Zapier & Facebook Lead Ads','QuickBooks Online (finance)','Twilio SMS & email capture']},
+];
+
+
+const FC_ARROW_ICON = '<svg class="fc-arrow-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.9,12l-4.6-4.6,1.4-1.4,6,6-6,6-1.4-1.4,4.6-4.6Z"/></svg>';
+
+// ══ SEARCH ══
+const searchIndex=[
+  {title:'Getting Started with FranConnect',cat:'Getting Started',tags:['setup','login','new']},
+  {title:'Passwords, Login & SSO Setup',cat:'Getting Started',tags:['login','sso','password']},
+  {title:'Royalty Manager Intro',cat:'Royalty & Finance',tags:['royalty','finance','billing']},
+  {title:'How to Set Up Royalty Calculations',cat:'Royalty & Finance',tags:['royalty','setup','invoice']},
+  {title:'Restricting Franchisee Portal Access by Territory',cat:'Admin & Config',tags:['permissions','territory','portal'],view:'article'},
+  {title:'User Roles & Permission Management',cat:'Admin & Config',tags:['roles','permissions','users'],view:'usecases'},
+  {title:'SSO & SAML Security (Azure AD)',cat:'Admin & Config',tags:['sso','saml','security']},
+  {title:'Frannie AI Overview & Packages',cat:'Frannie AI',tags:['frannie','ai','bot']},
+  {title:'Sales Coach Bot Setup',cat:'Frannie AI',tags:['ai','sales','coach']},
+  {title:'Field Ops Mobile App',cat:'Mobile',tags:['mobile','field ops','app']},
+  {title:'Unit Opening Checklists & Tasks',cat:'Franchise Onboarding',tags:['onboarding','opening','checklist']},
+  {title:'Managing & Importing Leads',cat:'Franchise Development',tags:['leads','import','crm']},
+  {title:'Visit Forms: Create & Schedule',cat:'Field Operations',tags:['visit','field','schedule']},
+  {title:'Command Center Dashboard Overview',cat:'Analytics & Reporting',tags:['dashboard','analytics','command']},
+  {title:'QuickBooks Online Integration',cat:'Integrations',tags:['quickbooks','finance','integration']},
+];
+
+// ══ ARTICLE DATA (Get Started use cases) ══
+let currentArticle = {};
+const GS_ARTICLES = {
+  'restrict-territory':{
+    title:'Restricting Franchisee Portal Access by Territory',
+    readTime:'11 min read',video:'Restricting Franchisee Portal Access by Territory · 11:04',
+    videoCaption:'Full walkthrough — setup to verification in a live FranConnect sandbox',
+    overview:'By default, all franchisees share a single portal session scope. This guide walks through creating a territory-scoped permission profile so each franchisee only sees records, leads, and reports tied to their assigned territory.',
+    steps:[
+      {num:1,title:'Navigate to Permission Profiles',body:'Go to <strong>Admin › User Management › Permission Profiles</strong>. Look for "Franchisee (Default)" as your starting template.',path:'Admin › User Management › Permission Profiles'},
+      {num:2,title:'Create a New Profile',body:'Click <strong>+ New Profile</strong>. Name it <code>Franchisee — Territory Restricted</code>. Set the base role to <em>Franchisee</em>.'},
+      {num:3,title:'Enable Territory Scoping',body:'Scroll to <strong>Data Scope</strong>. Toggle <em>Restrict by Territory</em> to <strong>ON</strong> to filter all records to the franchisee\'s assigned territory boundary.'},
+      {num:4,title:'Configure Module-Level Permissions',body:'Switch to <strong>Module Permissions</strong>: Leads (View + Edit), My Location (View + Edit), Royalty Statements (View only), Performance Reports (View only), Other Franchisee Data (hidden).'},
+      {num:5,title:'Assign Profile to Franchisee Users',body:'Go to <strong>User Management › Users</strong>, filter by Role: Franchisee, bulk-select users, then click <strong>Actions › Change Permission Profile</strong>.',path:'Admin › User Management › Users › [Select] › Actions › Change Permission Profile'},
+      {num:6,title:'Verify in Sandbox Mode',body:'Use <strong>Admin › Impersonate User</strong> to confirm only the franchisee\'s territory records are visible in Leads, Locations, and Reports.'},
+    ]
+  },
+  'first-login':{
+    title:'First Login & Account Setup',
+    readTime:'5 min read',video:'First Login & Initial Account Setup · 5:22',
+    videoCaption:'Step-by-step walkthrough for new FranConnect admins logging in for the first time',
+    overview:'When you receive your FranConnect credentials, this guide walks you through your first login, setting a secure password, and completing the initial admin setup checklist so your system is ready for your team.',
+    steps:[
+      {num:1,title:'Open Your Invitation Email',body:'Check your inbox for <strong>noreply@franconnect.com</strong>. Click <strong>Set Up Your Account</strong> — the link expires in 72 hours.'},
+      {num:2,title:'Set Your Password',body:'Choose a password with at least 12 characters, one uppercase letter, one number, and one special character. Click <strong>Create Password</strong>.'},
+      {num:3,title:'Complete Your Admin Profile',body:'Fill in your name, job title, phone number, and time zone. This appears on notifications and audit logs.'},
+      {num:4,title:'Review the Onboarding Checklist',body:'The <strong>Welcome Dashboard</strong> shows a setup checklist: invite users, configure brand, set up territories, connect integrations.',path:'Dashboard › Getting Started Checklist'},
+      {num:5,title:'Enable Two-Factor Authentication',body:'Go to <strong>My Profile › Security</strong> and turn on 2FA. Supports authenticator apps (TOTP) and SMS.'},
+    ]
+  },
+  'invite-users':{
+    title:'Inviting & Onboarding Franchisee Users',
+    readTime:'7 min read',video:'Inviting Franchisees & Setting Up Their First Login · 7:15',
+    videoCaption:'Shows the full invitation flow from admin console to franchisee first login',
+    overview:'Adding franchisee users to FranConnect is a straightforward invite-and-assign workflow. Covers individual invitations, bulk CSV import, permission profile assignment, and verifying each user lands in the right portal.',
+    steps:[
+      {num:1,title:'Go to User Management',body:'Navigate to <strong>Admin › User Management › Users</strong>. Click <strong>+ Invite User</strong>.',path:'Admin › User Management › Users'},
+      {num:2,title:'Enter User Details',body:'Fill in email, first and last name, select <strong>Role: Franchisee</strong>, and link to their <em>Location</em> to scope their data.'},
+      {num:3,title:'Assign a Permission Profile',body:'Select a profile (e.g., <code>Franchisee — Default</code> or a custom territory-restricted profile).'},
+      {num:4,title:'Send the Invitation',body:'Click <strong>Send Invite</strong>. The franchisee receives an email with a setup link valid for 72 hours.'},
+      {num:5,title:'Bulk Import via CSV',body:'For 10+ users, use <strong>Admin › Data Import › Users</strong>. Download the CSV template, fill in user data, and upload.',path:'Admin › Data Import › Users'},
+      {num:6,title:"Verify the User's Access",body:'Use <strong>Admin › Impersonate User</strong> to confirm they see only their location\'s data and expected modules.'},
+    ]
+  },
+  'sso-setup':{
+    title:'Configuring SSO for Your Organization',
+    readTime:'9 min read',video:'SSO Setup with Okta, Azure AD & Google Workspace · 9:38',
+    videoCaption:'Covers SAML 2.0 configuration for the three most common identity providers',
+    overview:'Single Sign-On lets your users log in to FranConnect using your corporate identity provider. Covers SAML 2.0 setup for Okta, Azure Active Directory, and Google Workspace — including attribute mapping and JIT provisioning.',
+    steps:[
+      {num:1,title:'Access SSO Settings',body:'Go to <strong>Admin › Security › Single Sign-On</strong>. Click <strong>Configure SSO</strong>.',path:'Admin › Security › Single Sign-On'},
+      {num:2,title:'Download FranConnect Metadata',body:'Click <strong>Download SP Metadata</strong> to get the XML file to upload to your identity provider. Note the Entity ID and ACS URL.'},
+      {num:3,title:'Configure Your Identity Provider',body:'In Okta/Azure AD/Google Workspace, create a new SAML app. Upload the FranConnect metadata and set attribute mappings: <code>email</code>, <code>firstName</code>, <code>lastName</code>.'},
+      {num:4,title:'Upload IdP Metadata to FranConnect',body:'Download the metadata XML from your IdP and upload it in FranConnect\'s SSO settings. FranConnect auto-parses the certificate and SSO endpoint.'},
+      {num:5,title:'Enable JIT Provisioning (Optional)',body:'Toggle <strong>Just-in-Time Provisioning</strong> ON to auto-create FranConnect accounts on first SSO login.'},
+      {num:6,title:'Test Before Go-Live',body:'Use <strong>Test SSO Login</strong> on the SSO settings page to verify the connection without disrupting existing logins.'},
+    ]
+  },
+  'navigate-dashboard':{
+    title:'Navigating the FranConnect Dashboard',
+    readTime:'4 min read',video:'FranConnect Dashboard Overview for New Admins · 4:10',
+    videoCaption:'Quick tour of key areas — nav bar, module switcher, notifications, and quick actions',
+    overview:'The FranConnect dashboard is your command center. This quick-start guide helps new users understand the layout, find modules, customize widgets, and set up the views they\'ll use every day.',
+    steps:[
+      {num:1,title:'Understand the Main Navigation',body:'The left sidebar lists your active modules (Sales, Hub, Training, etc.). The top bar has global search, notifications, user profile menu, and Help Center shortcut.'},
+      {num:2,title:'Switch Between Modules',body:'Click any module in the left nav. Use the <strong>App Switcher</strong> icon in the top-left to see all modules at a glance.'},
+      {num:3,title:'Customize Your Dashboard Widgets',body:'Click <strong>+ Add Widget</strong> to pin KPIs, reports, or task lists. Drag widgets to rearrange — changes are personal and won\'t affect others.'},
+      {num:4,title:'Set Up Quick Filters',body:'Apply filters in list views and click <strong>Save View</strong> — it becomes a one-click shortcut in the left sidebar.'},
+      {num:5,title:'Use Global Search',body:'Press <strong>Ctrl+K</strong> (Cmd+K on Mac) to open the command palette. Type a franchisee name, location, or record ID to jump directly.'},
+    ]
+  },
+};
+
+
+// Render category grid
+function renderCats() {
+  const grid = document.getElementById('cat-grid');
+  CATS.forEach(cat => {
+    const card = document.createElement('div');
+    card.className = 'cat-card';
+    const isAdmin = cat.num === 14;
+    const isGetStarted = cat.num === 1;
+    card.onclick = isAdmin ? ()=>goView('admin-list') : isGetStarted ? ()=>goView('getstarted-list') : ()=>showToast('Opening '+cat.label+'…');
+
+    const subsHTML = cat.subs.slice(0,3).map(s=>`<div class="cat-sub-text">${s}</div>`).join('');
+    const newBadge = cat.isNew ? '<div class="cat-new-badge">NEW</div>' : '';
+
+    card.innerHTML = `
+      ${newBadge}
+      <div class="cat-card-head">
+        <div class="cat-icon-wrap" style="background:${cat.iconBg}">${cat.icon}</div>
+        <div class="cat-head-meta">
+          <div class="cat-name">${cat.label}</div>
+          <div class="cat-desc">${cat.desc || ''}</div>
+        </div>
+      </div>
+      <!-- <div class="cat-card-divider"></div> -->
+      <div class="cat-card-list">${subsHTML}</div>
+      <div class="cat-card-foot">
+        <div class="cat-count"><span>${cat.count}</span>${FC_ARROW_ICON}</div>
+      </div>
+    `;
+    grid.appendChild(card);
+  });
+}
+renderCats();
+
+// ══ NAVIGATION ══
+let history_stack = ['home'];
+function goView(view) {
+  ['home','admin-list','usecases','article','getstarted-list'].forEach(v => {
+    const map = {home:'view-home','admin-list':'view-admin-list',usecases:'view-usecases',article:'view-article','getstarted-list':'view-getstarted-list'};
+    document.getElementById(map[v])?.classList.remove('active');
+  });
+  const map = {home:'view-home','admin-list':'view-admin-list',usecases:'view-usecases',article:'view-article','getstarted-list':'view-getstarted-list'};
+  document.getElementById(map[view])?.classList.add('active');
+  updateBreadcrumb(view);
+  window.scrollTo({top:0,behavior:'smooth'});
+  if(view!=='article')resetFloatingVideo();
+  if(history_stack[history_stack.length-1]!==view) history_stack.push(view);
+}
+function goHome(){goView('home'); history_stack=['home'];}
+
+function updateBreadcrumb(view){
+  const bar=document.getElementById('breadcrumb');
+  if(view==='home'){bar.classList.remove('visible');return;}
+  bar.classList.add('visible');
+  const bc2=document.getElementById('bc2'),bc2s=document.getElementById('bc2-sep');
+  const bc3=document.getElementById('bc3'),bc3s=document.getElementById('bc3-sep');
+  const bc4=document.getElementById('bc4'),bc4s=document.getElementById('bc4-sep');
+  [bc2,bc2s,bc3,bc3s,bc4,bc4s].forEach(e=>e.style.display='none');
+  [bc2,bc3].forEach(e=>{e.className='bc-item';});
+
+  if(view==='admin-list'){
+    bc2.textContent='Admin & Config';bc2.style.display='inline';bc2s.style.display='inline';
+    bc2.className='bc-current';bc2.onclick=null;
+  } else if(view==='usecases'){
+    bc2.textContent='Admin & Config';bc2.style.display='inline';bc2s.style.display='inline';
+    bc2.className='bc-item';bc2.onclick=()=>goView('admin-list');
+    bc3.textContent='User Roles & Permissions';bc3.style.display='inline';bc3s.style.display='inline';
+    bc3.className='bc-current';bc3.onclick=null;
+  } else if(view==='getstarted-list'){
+    bc2.textContent='Get Started';bc2.style.display='inline';bc2s.style.display='inline';
+    bc2.className='bc-current';bc2.onclick=null;
+  } else if(view==='article'){
+    const fromGS = history_stack.includes('getstarted-list');
+    if(fromGS){
+      bc2.textContent='Get Started';bc2.style.display='inline';bc2s.style.display='inline';
+      bc2.className='bc-item';bc2.onclick=()=>goView('getstarted-list');
+      bc3.textContent=currentArticle.title||'Article';bc3.style.display='inline';bc3s.style.display='inline';
+      bc3.className='bc-current';bc3.onclick=null;
+    } else {
+      bc2.textContent='Admin & Config';bc2.style.display='inline';bc2s.style.display='inline';
+      bc2.className='bc-item';bc2.onclick=()=>goView('admin-list');
+      bc3.textContent='User Roles & Permissions';bc3.style.display='inline';bc3s.style.display='inline';
+      bc3.className='bc-item';bc3.onclick=()=>goView('usecases');
+      bc4.textContent='Restricting Franchisee Access by Territory';bc4.style.display='inline';bc4s.style.display='inline';
+    }
+  }
+}
+
+function handleSearch(val){
+  const panel=document.getElementById('search-results'),items=document.getElementById('sr-items');
+  if(!val.trim()){panel.style.display='none';return;}
+  const q=val.toLowerCase();
+  const results=searchIndex.filter(r=>r.title.toLowerCase().includes(q)||r.cat.toLowerCase().includes(q)||r.tags.some(t=>t.includes(q)));
+  if(!results.length){panel.style.display='none';return;}
+  document.getElementById('sr-label').textContent=`${results.length} result${results.length>1?'s':''} for "${val}"`;
+  items.innerHTML=results.map(r=>`
+    <div class="sr-item" onclick="${r.view?`goView('${r.view}')`:``}${!r.view?`openModal('${r.title}','Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.','${r.tags.join(',')}')`:``}">
+      <div class="sr-title">${r.title}</div>
+      <div class="sr-cat">${r.cat}</div>
+    </div>`).join('');
+  panel.style.display='block';
+}
+function doSearch(){handleSearch(document.getElementById('search-input').value);}
+function fillSearch(val){document.getElementById('search-input').value=val;handleSearch(val);document.querySelector('main').scrollIntoView({behavior:'smooth'});}
+function clearSearch(){document.getElementById('search-input').value='';document.getElementById('search-results').style.display='none';}
+
+
+// ══ MODAL ══
+function openModal(title,body,tags){
+  document.getElementById('modal-title').textContent=title;
+  document.getElementById('modal-art-title').textContent=title;
+  document.getElementById('modal-body-text').textContent=body;
+  const tagArr=typeof tags==='string'?tags.split(','):tags;
+  document.getElementById('modal-tags').innerHTML=tagArr.map(t=>`<span class="modal-tag">${t.trim()}</span>`).join('');
+  document.getElementById('modal').classList.add('active');
+}
+function closeModal(){document.getElementById('modal').classList.remove('active');}
+function closeModalIfBg(e){if(e.target===document.getElementById('modal'))closeModal();}
+function markHelpful(yes){showToast(yes?'👍 Thanks for your feedback!':'👎 We\'ll work to improve this article.');closeModal();}
+
+// ══ IDEAS ══
+function submitIdea(){
+  const input=document.getElementById('idea-input');
+  if(!input.value.trim()){showToast('Please enter an idea first.');return;}
+  showToast('✦ Idea submitted! Thank you.');input.value='';
+}
+
+// ══ TOAST ══
+let toastTimer;
+function showToast(msg){
+  const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');
+  clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove('show'),2800);
+}
+
+function stepsHelpText(title){
+  return `Follow these steps to ${title.charAt(0).toLowerCase()}${title.slice(1)}`;
+}
+
+function openArticle(key){
+  const art=GS_ARTICLES[key];
+  if(!art){showToast('Opening article…');return;}
+  currentArticle=art;
+  document.querySelector('#view-article .art-header h1').textContent=art.title;
+  document.querySelector('#view-article .art-header-meta').innerHTML=`<span class="meta-read">${art.readTime}</span><span class="sep">|</span><span class="meta-videos">Includes video</span><span class="sep">|</span><span class="meta-helpful">99% found this helpful</span>`;
+  document.querySelector('#view-article .art-overview').innerHTML=art.overview;
+  const stepsContainer=document.querySelector('#view-article .steps-section');
+  stepsContainer.innerHTML=`
+    <h2>Step-by-Step Instructions</h2>
+    <p class="steps-help">${stepsHelpText(art.title)}</p>
+  `;
+  art.steps.forEach(s=>{
+    const el=document.createElement('div');
+    el.className='step-item';
+    el.innerHTML=`<div class="step-num">${s.num}</div><div class="step-body"><h4>${s.title}</h4><p>${s.body}</p>${s.path?`<div class="path-code">${s.path}</div>`:''}</div>`;
+    stepsContainer.appendChild(el);
+  });
+  resetFloatingVideo();
+  goView('article');
+}
+
+function pauseInlineVideoReset(){
+  resetFloatingVideo();
+}
+function playInlineVideo(){}
+function pauseInlineVideo(){}
+
+let floatingVideoObserver=null;
+let floatingVideoDismissed=false;
+
+function resetFloatingVideo(){
+  const block=document.getElementById('article-video-block');
+  const anchor=document.getElementById('video-block-anchor');
+  if(block)block.classList.remove('is-floating');
+  if(anchor)anchor.style.minHeight='';
+  floatingVideoDismissed=false;
+}
+
+function closeFloatingVideo(){
+  const block=document.getElementById('article-video-block');
+  const anchor=document.getElementById('video-block-anchor');
+  if(block)block.classList.remove('is-floating');
+  if(anchor)anchor.style.minHeight='';
+  floatingVideoDismissed=true;
+}
+
+function initFloatingVideo(){
+  const block=document.getElementById('article-video-block');
+  const anchor=document.getElementById('video-block-anchor');
+  if(!block||!anchor)return;
+
+  if(floatingVideoObserver)floatingVideoObserver.disconnect();
+
+  floatingVideoObserver=new IntersectionObserver(([entry])=>{
+    const scrolledPast=!entry.isIntersecting&&entry.boundingClientRect.top<0;
+    if(entry.isIntersecting){
+      floatingVideoDismissed=false;
+      block.classList.remove('is-floating');
+      anchor.style.minHeight='';
+    }else if(scrolledPast&&!floatingVideoDismissed&&!block.classList.contains('is-floating')){
+      anchor.style.minHeight=anchor.offsetHeight+'px';
+      block.classList.add('is-floating');
+    }
+  },{threshold:0});
+
+  floatingVideoObserver.observe(anchor);
+  resetFloatingVideo();
+}
+
+
+
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') {
+    closeModal();
+    pauseInlineVideoReset();
+  }
+});
+document.addEventListener('DOMContentLoaded', initFloatingVideo);
+</script>
+</body>
+</html>
